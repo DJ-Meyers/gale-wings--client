@@ -2,8 +2,8 @@ import {
   itemAliases,
   moveAliases,
   speciesAliases,
+  toID,
 } from '@dj-meyers/gale-wings/aliases'
-import { toID } from '@smogon/calc'
 
 export type AliasCategory = 'Move' | 'Item' | 'Species'
 
