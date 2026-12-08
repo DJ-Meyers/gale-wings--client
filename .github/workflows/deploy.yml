@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  packages: read
   pages: write
   id-token: write
 
@@ -30,9 +31,14 @@ jobs:
           cache: pnpm
           registry-url: https://npm.pkg.github.com
 
+      # The built-in token reads the @dj-meyers packages (needs the
+      # `packages: read` permission above). No personal access token, so
+      # nothing can expire. The private api-types package grants this
+      # repository read access in its "Manage Actions access" setting; the
+      # data package is public.
       - run: pnpm install --frozen-lockfile
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GHPR_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - run: pnpm build
         env:
