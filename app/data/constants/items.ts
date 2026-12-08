@@ -9,9 +9,17 @@
 // raises the crit ratio (the calc takes isCrit as an input, never a
 // probability) and Binding Band only scales trap residual, so neither
 // changes a damage roll and both stay out.
+//
+// Regulation M-D additions reviewed: Choice Band (1.5x Attack) and Choice
+// Specs (1.5x Sp. Atk) raise every damage roll and @smogon/calc applies them,
+// so they are listed. Flame Orb and Toxic Orb only set a status (the calc
+// takes status as an input), and Adrenaline Orb and Mirror Herb only change
+// stat stages after a trigger, so they stay out.
 export const POWER_BOOSTING_ITEMS: ReadonlySet<string> = new Set([
   'Light Ball',
   'Life Orb',
+  'Choice Band',
+  'Choice Specs',
   'Expert Belt',
   'Muscle Band',
   'Wise Glasses',
@@ -47,8 +55,14 @@ export const POWER_BOOSTING_ITEMS: ReadonlySet<string> = new Set([
 // change what the defender takes and @smogon/calc models them, so they are
 // listed. Rocky Helmet, Red Card, Eject Button, and Terrain Extender never
 // change an incoming damage roll and stay out.
+//
+// Regulation M-D additions reviewed: Assault Vest (1.5x Sp. Def) lowers every
+// special damage roll and @smogon/calc applies it, so it is listed. Weakness
+// Policy only raises the holder's own offenses after a super-effective hit
+// and stays out.
 export const DEFENSE_BOOSTING_ITEMS: ReadonlySet<string> = new Set([
   'Focus Sash',
+  'Assault Vest',
   'Air Balloon',
   'Electric Seed',
   'Grassy Seed',
