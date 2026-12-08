@@ -1,4 +1,4 @@
-import { toID } from '@smogon/calc'
+import { toID } from '@dj-meyers/gale-wings/aliases'
 import { Link } from '@tanstack/react-router'
 import type { CSSProperties } from 'react'
 

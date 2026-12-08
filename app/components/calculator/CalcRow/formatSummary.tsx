@@ -1,4 +1,4 @@
-import { toID } from '@smogon/calc'
+import { toID } from '@dj-meyers/gale-wings/aliases'
 import type { ReactNode } from 'react'
 
 import {

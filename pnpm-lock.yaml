@@ -12,17 +12,14 @@ importers:
         specifier: ^6.1.0
         version: 6.7.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@dj-meyers/gale-wings':
-        specifier: ^3.0.1
-        version: 3.0.1
+        specifier: ^4.1.0
+        version: 4.1.0
       '@dj-meyers/gale-wings--api-types':
-        specifier: ^2.0.0
-        version: 2.0.0
+        specifier: ^3.0.0
+        version: 3.0.0
       '@formkit/auto-animate':
         specifier: ^0.9.0
         version: 0.9.0
-      '@smogon/calc':
-        specifier: ^0.11.0
-        version: 0.11.0
       '@tailwindcss/vite':
         specifier: ^4.2.1
         version: 4.3.0(vite@7.3.3(@types/node@24.12.4)(jiti@2.7.0)(lightningcss@1.32.0))
@@ -216,11 +213,11 @@ packages:
       react-dom:
         optional: true
 
-  '@dj-meyers/gale-wings--api-types@2.0.0':
-    resolution: {integrity: sha512-JVX8yGigrusF8ifLptCgEyDaPDzAIOXLZpPTdAvfOMS6EFcPT5BVsxxjBMcR3+ck8nFBfjfJDxgNWkAenE/Nrg==, tarball: https://npm.pkg.github.com/download/@dj-meyers/gale-wings--api-types/2.0.0/4ab50b6ea4f02f359b84d566eeeed10ad7b92133}
+  '@dj-meyers/gale-wings--api-types@3.0.0':
+    resolution: {integrity: sha512-vLKNLOyQp87Vrg+YHS9F3tyND1QW+46Zv0B43NfEuIFU46JsRW4Y8mkuSY9XQXPJbaP9aQSXiTfP8no0sTY8ng==, tarball: https://npm.pkg.github.com/download/@dj-meyers/gale-wings--api-types/3.0.0/764f6aed8f70681b119469c30c918598e1b7fc31}
 
-  '@dj-meyers/gale-wings@3.0.1':
-    resolution: {integrity: sha512-bWY1Xt6FaV8hlZLSlB/tx7KviESk1+8dvOuaAfPYWta0urtOYFcKqNNv/htZ3liqXQzfTfzbhnd3D51FY/gvgQ==, tarball: https://npm.pkg.github.com/download/@dj-meyers/gale-wings/3.0.1/0785463e73a5e0a2b4061ab0e7b6a1e6fcbeebac}
+  '@dj-meyers/gale-wings@4.1.0':
+    resolution: {integrity: sha512-AcOiFNxvfDYidlf6/D7mB2FZCijY3xEeDfcyBRcG6v1RRzLn+9nKaolXx68QlS6EI9GsgNbBpSiqU+Z/a+STFg==, tarball: https://npm.pkg.github.com/download/@dj-meyers/gale-wings/4.1.0/61d45c4032fb1117227780216aa868ed35a97f21}
 
   '@esbuild/aix-ppc64@0.27.7':
     resolution: {integrity: sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg==}
@@ -397,20 +394,20 @@ packages:
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
 
-  '@pkmn/data@0.10.11':
-    resolution: {integrity: sha512-WZiOOZEdIJybC1M2EJVazx+OKH5Hh544cPhNnjgNjn3B0LORP82YkL4jpZqkww+NoIHIXMvJBYLKg3GZBNm4kQ==}
+  '@pkmn/data@0.11.2':
+    resolution: {integrity: sha512-AEXzD/9MwCS1Pb/mvEJWOtWE4aePNbMwnZzsKwvKlmDUbe63vEKOLHpSLnixZC6D03BWMVa5mvBKC6ft+jhE4g==}
 
-  '@pkmn/dex-types@0.10.11':
-    resolution: {integrity: sha512-6hvvi/iHCdBbUGK7RmWPCKuZGujEC+1elvxcLK2BpL/j7Q0roSuC33xrodDsyg2EuyJ5szGunzRtFztyrtb7aQ==}
+  '@pkmn/dex-types@0.11.2':
+    resolution: {integrity: sha512-sf8+bQGGxs/3WqDhh+ZDJ4deWIIxM1HiiAm2V5elV5OCDuJBV/4rASDhYslA7cDajkmgGYwxIiveADdLnJipBw==}
 
-  '@pkmn/dex@0.10.11':
-    resolution: {integrity: sha512-htR2Etf3WCiu4k4ukmyYD94do97sTm9LfmxJ8tg2uuPGJsZ98ZZGlJFUZNltfXU0pO61ItiU6obRXTw05qipDQ==}
+  '@pkmn/dex@0.11.2':
+    resolution: {integrity: sha512-QhIRLbOHwja5rzhEjEn2EcQMUi0r5uNkNXKKmit2FjsjilnDS0Y1E6v9iFAZlVoX2PozckDhHXZbaFvoAfoIkg==}
 
-  '@pkmn/mods@0.10.11':
-    resolution: {integrity: sha512-Ub1ND9Fz24PZySkCFSns5cU4bZKeMk+6B6zcg2F4FViOJLB+qtU5zv65zD7bfoe/cBIclki4vj5YZ+u0s04rIg==}
+  '@pkmn/mods@0.11.2':
+    resolution: {integrity: sha512-Axs7JnH1JLd4TxVG7377vIIeymkKI7JWbe5WL72+/mMJD1sSM9XuqNWwmFqVQyP60wASq0VErUUsVp/0+9rpTA==}
 
-  '@pkmn/types@4.0.0':
-    resolution: {integrity: sha512-gR2s/pxJYEegek1TtsYCQupNR3d5hMlcJFsiD+2LyfKr4tc+gETTql47tWLX5mFSbPcbXh7f4+7txlMIDoZx/g==}
+  '@pkmn/types@5.0.0':
+    resolution: {integrity: sha512-kO/o0SfNBwFrsS3IkWJUlTpCBD+2ydVlvGeARbJ5pzZ3YABVXhDbqJCQUX5gRUp9uaWWQoa4gUqQT4LAqCE8Ng==}
 
   '@rolldown/pluginutils@1.0.0-rc.3':
     resolution: {integrity: sha512-eybk3TjzzzV97Dlj5c+XrBFW57eTNhzod66y9HrBlzJ6NsCrWCp/2kaPS3K9wJmurBC0Tdw4yPjXKZqlznim3Q==}
@@ -562,8 +559,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@smogon/calc@0.11.0':
-    resolution: {integrity: sha512-ixP+IgQhI12R68FXxyt8+f4EZM/jdqBXZ2oCKu5zuUWXls4kYbIVdgE7t6+pkn/y6VxU+cXJhRgMkiU7wG8JHQ==}
+  '@smogon/calc@0.12.0':
+    resolution: {integrity: sha512-rNkdYV/ZGIugxD+hZlHdDaZLdGPYRIm+AaMFM18X2T2Pf8jpuuro9aoeiaZh51zcRR4tN3NRjSPoEXZ5ZDTuuA==}
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -1712,14 +1709,14 @@ snapshots:
       react: 19.2.6
       react-dom: 19.2.6(react@19.2.6)
 
-  '@dj-meyers/gale-wings--api-types@2.0.0': {}
+  '@dj-meyers/gale-wings--api-types@3.0.0': {}
 
-  '@dj-meyers/gale-wings@3.0.1':
+  '@dj-meyers/gale-wings@4.1.0':
     dependencies:
-      '@pkmn/data': 0.10.11
-      '@pkmn/dex': 0.10.11
-      '@pkmn/mods': 0.10.11
-      '@smogon/calc': 0.11.0
+      '@pkmn/data': 0.11.2
+      '@pkmn/dex': 0.11.2
+      '@pkmn/mods': 0.11.2
+      '@smogon/calc': 0.12.0
       zod: 4.4.3
 
   '@esbuild/aix-ppc64@0.27.7':
@@ -1821,23 +1818,23 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
-  '@pkmn/data@0.10.11':
+  '@pkmn/data@0.11.2':
     dependencies:
-      '@pkmn/dex-types': 0.10.11
+      '@pkmn/dex-types': 0.11.2
 
-  '@pkmn/dex-types@0.10.11':
+  '@pkmn/dex-types@0.11.2':
     dependencies:
-      '@pkmn/types': 4.0.0
+      '@pkmn/types': 5.0.0
 
-  '@pkmn/dex@0.10.11':
+  '@pkmn/dex@0.11.2':
     dependencies:
-      '@pkmn/dex-types': 0.10.11
+      '@pkmn/dex-types': 0.11.2
 
-  '@pkmn/mods@0.10.11':
+  '@pkmn/mods@0.11.2':
     dependencies:
-      '@pkmn/dex-types': 0.10.11
+      '@pkmn/dex-types': 0.11.2
 
-  '@pkmn/types@4.0.0': {}
+  '@pkmn/types@5.0.0': {}
 
   '@rolldown/pluginutils@1.0.0-rc.3': {}
 
@@ -1924,7 +1921,7 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.60.4':
     optional: true
 
-  '@smogon/calc@0.11.0':
+  '@smogon/calc@0.12.0':
     dependencies:
       '@types/node': 18.19.130
 
