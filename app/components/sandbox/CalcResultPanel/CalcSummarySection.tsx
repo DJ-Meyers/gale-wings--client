@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 
+import { formatCalcSetup } from '~/calc/format-calc-setup'
 import {
   KO_TIER_COLORS_OFFENSIVE,
   classifyKoTier,
@@ -9,14 +10,7 @@ import {
   conditionalBasePower,
   type CalcSide,
 } from '@dj-meyers/gale-wings/calc'
-import { DEFENSE_BOOSTING_ITEMS, POWER_BOOSTING_ITEMS } from '~/data/constants/items'
 import { useSandboxStore } from '~/sandbox/store'
-
-const powerItem = (item: string | undefined): string =>
-  item && POWER_BOOSTING_ITEMS.has(item) ? `${item} ` : ''
-
-const defenseItem = (item: string | undefined): string =>
-  item && DEFENSE_BOOSTING_ITEMS.has(item) ? `${item} ` : ''
 
 const formatRange = (range: [number, number], maxHp: number): string => {
   const lo = ((range[0] / maxHp) * 100).toFixed(1)
@@ -119,12 +113,11 @@ export const CalcSummarySection = () => {
 
   return (
     <>
+      {/* The Showdown-style setup (boosts, investment in stat points, items,
+          field), without the damage numbers that the rows below show. */}
       <div className="text-text-heading mb-2 text-sm font-medium">
-        {powerItem(attacker.item)}
-        {attacker.species} {attackerParams.move}
-        {moveBP !== undefined && ` (${moveBP} BP)`} vs{' '}
-        {defenseItem(defender.item)}
-        {defender.species}
+        {formatCalcSetup(result.desc)}
+        {moveBP !== undefined && ` (${moveBP} BP)`}
       </div>
       <div
         key={`${result.range[0]}-${result.range[1]}`}

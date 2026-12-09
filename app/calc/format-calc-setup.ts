@@ -1,0 +1,32 @@
+// Turns @smogon/calc's desc() into a Champions-shaped title for the result card.
+//
+// desc() reads like
+//   "+2 76+ Atk Dondozo Earthquake vs. 252 HP / 0 Def Kingambit in Grassy
+//    Terrain: 56-68 (27 - 32.8%) -- 72% chance to 4HKO after ..."
+// We keep only the setup (everything before the damage numbers), because the
+// card already shows the range and KO chance below it, with our own rounding.
+// The investment numbers are EVs (the calc only takes EVs), so each one is
+// mapped back to Champions stat points: "76+ Atk" -> "10+ Atk".
+
+const STAT_LABEL = '(?:HP|Atk|Def|SpA|SpD|Spe)'
+
+// "<ev><nature mark?> <stat>", for example "252+ Atk", "0 HP", "76- SpD".
+const EV_TOKEN = new RegExp(`\\b(\\d+)([+-]?) (${STAT_LABEL})\\b`, 'g')
+
+// Start of the damage section: ": 56-68 (".
+const DAMAGE_SECTION = /: \d+-\d+ \(/
+
+// Inverse of statPointToEv in @dj-meyers/gale-wings/calc
+// (sp === 0 ? 0 : 4 + (sp - 1) * 8). 1 SP = 4 EVs, 32 SP = 252 EVs.
+export const evToStatPoint = (ev: number): number =>
+  ev <= 0 ? 0 : Math.min(32, Math.round((ev - 4) / 8) + 1)
+
+export const formatCalcSetup = (desc: string): string => {
+  const damageStart = desc.search(DAMAGE_SECTION)
+  const setup = damageStart === -1 ? desc : desc.slice(0, damageStart)
+  return setup.replaceAll(
+    EV_TOKEN,
+    (_, ev: string, mark: string, stat: string) =>
+      `${evToStatPoint(Number(ev))}${mark} ${stat}`,
+  )
+}
