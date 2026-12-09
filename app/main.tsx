@@ -6,6 +6,7 @@ import { Toaster } from 'sonner'
 
 import { prefetchStaticData } from '~/data/prefetch'
 import { getRouter } from '~/router'
+import { seedSandboxParses } from '~/sandbox/seededParses'
 
 const router = getRouter()
 
@@ -13,6 +14,10 @@ const router = getRouter()
 // listItems / listAbilities either hits the warm cache or de-dupes onto
 // this in-flight request rather than triggering another network round trip.
 void prefetchStaticData()
+
+// Before the first render, so the default calc and the Quick Calc demo calc
+// resolve from cache with no parser request.
+seedSandboxParses()
 
 const App = () => {
   const auth = useAuth()

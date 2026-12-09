@@ -3,12 +3,20 @@ import type { ParsedPokemon } from '@dj-meyers/gale-wings/types'
 import type { MoveConditions } from '@dj-meyers/gale-wings/calc'
 import type { CalcParameters, ChampionsPokemon, FieldConditions } from '~/types'
 
+// The default sandbox state mirrors what the parser returns for
+// DEFAULT_SANDBOX_INPUT, so the page shows the same calc before the first
+// parse lands (or with the API down) as after it.
+export const DEFAULT_SANDBOX_INPUT = 'Max Atk Sneasler Dire Claw vs 0/0 ZardY'
+
+// The calc the Quick Calc demo types over DEFAULT_SANDBOX_INPUT.
+export const DEMO_CALC = '+2 10+ Dozo EQ vs 32 HP KG grassy terrain'
+
 export const defaultSandboxAttacker: ChampionsPokemon = {
-  species: 'Basculegion',
+  species: 'Sneasler',
   nature: 'Adamant',
-  ability: 'Adaptability',
+  ability: 'Unburden',
   statPoints: { hp: 0, atk: 32, def: 0, spa: 0, spd: 0, spe: 0 },
-  moves: ['Last Respects'],
+  moves: ['Dire Claw'],
 }
 
 export const defaultSandboxDefender: ChampionsPokemon = {
@@ -16,7 +24,7 @@ export const defaultSandboxDefender: ChampionsPokemon = {
   nature: 'Modest',
   ability: 'Drought',
   item: 'Charizardite Y',
-  statPoints: { hp: 24, atk: 0, def: 14, spa: 17, spd: 0, spe: 0 },
+  statPoints: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
   moves: ['Heat Wave'],
 }
 
@@ -104,7 +112,7 @@ export const parsedToConditions = (parsed: ParsedPokemon): MoveConditions => ({
 })
 
 export const makeDefaultSandboxState = () => ({
-  input: '32+ Basc LR3 vs 24/14 ZardY',
+  input: DEFAULT_SANDBOX_INPUT,
   attacker: { ...defaultSandboxAttacker },
   defender: { ...defaultSandboxDefender },
   attackerCalcParameters: {
@@ -115,9 +123,13 @@ export const makeDefaultSandboxState = () => ({
     ...cloneCalcParameters(),
     move: defaultSandboxDefender.moves[0] as CalcParameters['move'],
   },
-  attackerConditions: { alliesFainted: 3 },
+  attackerConditions: {},
   defenderConditions: {},
-  fieldConditions: { ...defaultFieldConditions } satisfies FieldConditions,
+  // Charizard-Mega-Y's Drought: the parser sets Sun for the default input.
+  fieldConditions: {
+    ...defaultFieldConditions,
+    weather: 'Sun',
+  } satisfies FieldConditions,
   isSingleTarget: false,
   koTier: null,
 })

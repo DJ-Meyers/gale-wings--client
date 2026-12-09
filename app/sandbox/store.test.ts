@@ -156,11 +156,12 @@ describe('useSandboxStore', () => {
     expect(before.item).toBe('Charizardite Y')
     get().applyParseResult(
       makeParseResult({
-        attacker: { pokemon: { species: 'Sneasler' }, errors: [] },
+        // Must differ from the default attacker (Sneasler) to count as a change.
+        attacker: { pokemon: { species: 'Kingambit' }, errors: [] },
       }),
     )
     const after = get().attacker
-    expect(after.species).toBe('Sneasler')
+    expect(after.species).toBe('Kingambit')
     expect(after.item).toBeUndefined()
     expect(after.ability).toBe('')
     expect(after.moves).toEqual([])
