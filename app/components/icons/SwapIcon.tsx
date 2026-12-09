@@ -1,7 +1,7 @@
 export const SwapIcon = () => (
   <span
     className="mx-[0.1em] inline-flex items-center justify-center rounded-sm align-[-0.15em] text-white"
-    style={{ backgroundColor: '#3B82F6', width: '1.3em', height: '1.3em' }}
+    style={{ backgroundColor: '#3B82F6', width: '1.25em', height: '1.25em' }}
     title="Swap"
   >
     <svg

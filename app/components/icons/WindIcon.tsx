@@ -7,7 +7,7 @@ export const WindIcon = ({
 }) => (
   <span
     className="mx-[0.1em] inline-flex items-center justify-center rounded-sm align-[-0.15em]"
-    style={{ backgroundColor: '#7EC8E3', width: '1.3em', height: '1.3em' }}
+    style={{ backgroundColor: '#7EC8E3', width: '1.25em', height: '1.25em' }}
     title={label}
   >
     <svg
