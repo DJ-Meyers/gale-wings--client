@@ -6,7 +6,9 @@ import { toast } from 'sonner'
 import { Button } from '~/components/ui/Button'
 import { Fieldset } from '~/components/ui/Fieldset'
 import { CheckboxField } from '~/components/fields/CheckboxField'
+import { BoostSelectField } from '~/components/fields/BoostSelectField'
 import { NumberField } from '~/components/fields/NumberField'
+import { SelectField } from '~/components/fields/SelectField'
 import { TextAreaField } from '~/components/fields/TextAreaField'
 import { TextField } from '~/components/fields/TextField'
 import {
@@ -344,6 +346,9 @@ const DesignPage = () => {
   const [num, setNum] = useState(50)
   const [checked, setChecked] = useState(false)
   const [notes, setNotes] = useState('')
+  const [selectValue, setSelectValue] = useState('recent')
+  const [boost, setBoost] = useState(0)
+  const [weather, setWeather] = useState('')
 
   return (
     <div className="mx-auto max-w-[1100px] px-4">
@@ -494,6 +499,36 @@ const DesignPage = () => {
               placeholder="Notes…"
               rows={3}
             />
+          </div>
+          <div className="border-border bg-surface rounded border p-4">
+            <SelectField
+              label="SelectField"
+              value={selectValue}
+              onChange={setSelectValue}
+            >
+              <option value="recent">Recent</option>
+              <option value="name">Name</option>
+              <option value="species">Species</option>
+            </SelectField>
+          </div>
+          <div className="border-border bg-surface rounded border p-4">
+            <div className="text-text-label mb-1 text-xs font-medium">
+              Small (size=&quot;sm&quot;) — inline modifier rows
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-14">
+                <BoostSelectField
+                  className="text-center"
+                  value={boost}
+                  onChange={setBoost}
+                />
+              </div>
+              <SelectField size="sm" value={weather} onChange={setWeather}>
+                <option value="">(none)</option>
+                <option value="Sun">Sun</option>
+                <option value="Rain">Rain</option>
+              </SelectField>
+            </div>
           </div>
         </div>
       </Section>

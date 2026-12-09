@@ -1,10 +1,7 @@
 import { useMemo, useState } from 'react'
 
-import { FieldLabel } from '~/components/fields/FieldLabel'
+import { TextField } from '~/components/fields/TextField'
 import { searchAliases, type AliasCategory } from '~/data/aliases'
-
-const SEARCH_CLASS =
-  'block w-full rounded bg-slate border border-border px-3 py-2 text-sm focus:ring-2 focus:ring-primary/30 focus:outline-none'
 
 const CATEGORY_CLASS: Record<AliasCategory, string> = {
   Move: 'bg-stat-atk/20 text-stat-atk',
@@ -38,17 +35,13 @@ export const AliasSearch = () => {
 
   return (
     <div className="flex flex-col gap-4">
-      <div>
-        <FieldLabel>Search a name or alias</FieldLabel>
-        <input
-          autoFocus
-          className={SEARCH_CLASS}
-          placeholder="e.g. Jet, eq, vest…"
-          type="text"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </div>
+      <TextField
+        autoFocus
+        label="Search a name or alias"
+        placeholder="e.g. Jet, eq, vest…"
+        value={query}
+        onChange={setQuery}
+      />
 
       {trimmed && results.length === 0 && (
         <p className="text-text-muted text-sm">

@@ -8,7 +8,7 @@ import {
 } from '@tanstack/react-router'
 import { useRef, useState } from 'react'
 
-import { FIELD_LABEL_CLASS } from '~/components/fields/FieldLabel'
+import { TextField } from '~/components/fields/TextField'
 import { TeamTagsEditor } from '~/components/teams/TeamTagsEditor'
 import { CheckIcon, ChevronUpIcon, SaveIcon, TrashIcon } from '~/components/icons'
 import { Button } from '~/components/ui/Button'
@@ -233,18 +233,16 @@ const TeamDetailChrome = ({ slug, team }: TeamDetailChromeProps) => {
           </div>
         </div>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-          <div className="min-w-0 flex-1 space-y-1">
-            <label className={FIELD_LABEL_CLASS} htmlFor="team-name">
-              Team name
-            </label>
-            <input
-              className="bg-slate border-l-primary focus:ring-primary focus:shadow-[0_0_22px_-4px_var(--color-primary)] block w-full rounded border-l-4 px-2 py-1.5 text-sm font-semibold transition-shadow duration-150 focus:ring-2 focus:outline-none"
+          <div className="min-w-0 flex-1">
+            <TextField
+              className="font-semibold"
               id="team-name"
+              label="Team name"
               maxLength={MAX_TEAM_NAME}
               value={name}
-              onChange={(event) => {
+              onChange={(next) => {
                 setSaveError(null)
-                setName(event.target.value)
+                setName(next)
               }}
             />
           </div>

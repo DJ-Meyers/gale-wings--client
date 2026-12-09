@@ -1,4 +1,5 @@
 import { FavoriteButton } from '~/components/FavoriteButton'
+import { SelectField } from '~/components/fields/SelectField'
 import { WindIcon } from '~/components/icons'
 import { PokemonWithItemIcon } from '~/components/icons/PokemonWithItemIcon'
 import { useSpeedCalc, type SpeedTier } from '~/hooks/calc/useSpeedCalc'
@@ -38,20 +39,21 @@ export const SpeedCalcRow = ({ calcId }: Properties) => {
           species={opponent.species}
         />
         <span className="flex-1 truncate text-sm">{opponent.species}</span>
-        <select
-          className={`bg-surface border-border w-12 shrink-0 rounded border px-0.5 py-0.5 text-center text-xs focus:outline-none ${speBoost === 0 ? 'text-text-faint' : 'text-text'}`}
-          title="Opponent speed boost"
-          value={speBoost}
-          onChange={(e) =>
-            setOpponentBoost(calcId, 'spe', Number(e.target.value))
-          }
-        >
-          {[6, 5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5, -6].map((v) => (
-            <option key={v} value={v}>
-              {v >= 0 ? `+${v}` : String(v)}
-            </option>
-          ))}
-        </select>
+        <div className="w-14 shrink-0">
+          <SelectField
+            className={`text-center ${speBoost === 0 ? 'text-text-faint' : ''}`}
+            size="sm"
+            title="Opponent speed boost"
+            value={speBoost}
+            onChange={(v) => setOpponentBoost(calcId, 'spe', Number(v))}
+          >
+            {[6, 5, 4, 3, 2, 1, 0, -1, -2, -3, -4, -5, -6].map((v) => (
+              <option key={v} value={v}>
+                {v >= 0 ? `+${v}` : String(v)}
+              </option>
+            ))}
+          </SelectField>
+        </div>
         <button
           className={`shrink-0 cursor-pointer border-none bg-none px-0.5 leading-none ${opponentHasTailwind ? 'opacity-100' : 'opacity-30'}`}
           title="Toggle opponent tailwind"

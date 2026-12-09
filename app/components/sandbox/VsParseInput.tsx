@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 
+import { TextAreaField } from '~/components/fields/TextAreaField'
 import { CalculatorIcon } from '~/components/icons'
 import { useParseVs } from '~/hooks/api/data'
 import { useDebouncedValue } from '~/hooks/useDebouncedValue'
@@ -14,9 +15,6 @@ const EXAMPLES = [
   '-1 32 Atk Maus PopBomb 10 vs 32/14 Incin',
   '32+ Hatt PTerr EForce vs FG Venu-M',
 ]
-
-export const VS_PARSE_INPUT_CLASS =
-  'bg-slate border-l-primary focus:ring-primary focus:shadow-[0_0_22px_-4px_var(--color-primary)] block w-full resize-none overflow-hidden rounded-md border-l-4 py-3 pr-10 pl-3.5 font-mono text-base leading-relaxed transition-shadow duration-150 focus:ring-2 focus:outline-none md:text-lg'
 
 export const VsParseInput = () => {
   const input = useSandboxStore((s) => s.input)
@@ -50,21 +48,22 @@ export const VsParseInput = () => {
   return (
     <div className="flex flex-col gap-2">
       <div className="relative">
-        <textarea
+        <TextAreaField
           ref={textareaRef}
           autoFocus
           aria-label="Quick Calc"
           id="vs-input"
           rows={1}
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={setInput}
           onKeyDown={(e) => {
             // The calc runs on a debounce, so Enter has no submit role — keep
             // the field a single logical line instead of inserting newlines.
             if (e.key === 'Enter') e.preventDefault()
           }}
           placeholder="32+ Basc LR3 vs 24/14 ZardY"
-          className={VS_PARSE_INPUT_CLASS}
+          className="resize-none overflow-hidden pr-10 font-mono leading-relaxed"
+          size="lg"
         />
         <CalculatorIcon className="text-text-muted pointer-events-none absolute top-1/2 right-3 h-5 w-5 -translate-y-1/2" />
       </div>
