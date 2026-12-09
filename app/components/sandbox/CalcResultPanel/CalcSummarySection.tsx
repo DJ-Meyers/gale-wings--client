@@ -1,6 +1,12 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
 
-import { formatCalcSetup } from '~/calc/format-calc-setup'
+import { toast } from 'sonner'
+
+import {
+  formatCalcCopyText,
+  formatCalcSetup,
+  formatPercent,
+} from '~/calc/format-calc-setup'
 import {
   KO_TIER_COLORS_OFFENSIVE,
   classifyKoTier,
@@ -10,13 +16,13 @@ import {
   conditionalBasePower,
   type CalcSide,
 } from '@dj-meyers/gale-wings/calc'
+import { CheckIcon, CopyIcon } from '~/components/icons'
+import { IconChip } from '~/components/icons/IconChip'
+import { useTimedFlag } from '~/hooks/useTimedFlag'
 import { useSandboxStore } from '~/sandbox/store'
 
-const formatRange = (range: [number, number], maxHp: number): string => {
-  const lo = ((range[0] / maxHp) * 100).toFixed(1)
-  const hi = ((range[1] / maxHp) * 100).toFixed(1)
-  return `${lo}% – ${hi}%`
-}
+const formatRange = (range: [number, number], maxHp: number): string =>
+  `${formatPercent(range[0], maxHp)}% – ${formatPercent(range[1], maxHp)}%`
 
 export const CalcSummarySection = () => {
   const attacker = useSandboxStore((s) => s.attacker)
@@ -28,6 +34,7 @@ export const CalcSummarySection = () => {
   const fieldConditions = useSandboxStore((s) => s.fieldConditions)
   const isSingleTarget = useSandboxStore((s) => s.isSingleTarget)
   const setKoTier = useSandboxStore((s) => s.setKoTier)
+  const [justCopied, markCopied] = useTimedFlag(1500)
 
   const attackerDeferred = useDeferredValue(attacker)
   const defenderDeferred = useDeferredValue(defender)
@@ -111,13 +118,53 @@ export const CalcSummarySection = () => {
     )
   }
 
+  const setup = `${formatCalcSetup(result.desc)}${moveBP === undefined ? '' : ` (${moveBP} BP)`}`
+
+  const copyCalc = async () => {
+    const text = formatCalcCopyText(
+      setup,
+      result.range,
+      result.defenderMaxHp,
+      result.koChance,
+    )
+    try {
+      await navigator.clipboard.writeText(text)
+      markCopied()
+    } catch {
+      toast.error('Could not copy the calc to the clipboard.')
+    }
+  }
+
   return (
-    <>
+    <div className="relative">
+      {/* Same shape as the panel's swap button (a bare button around an
+          IconChip with a white icon), in the action-chip gray. The chip
+          turns green while the check mark confirms the copy. */}
+      <button
+        aria-label={justCopied ? 'Calc copied' : 'Copy calc'}
+        className="absolute top-0 right-0 cursor-pointer border-none bg-transparent p-0 leading-none"
+        title={justCopied ? 'Copied' : 'Copy calc'}
+        type="button"
+        onClick={copyCalc}
+      >
+        <IconChip
+          className={`text-white ${justCopied ? 'done-pop' : ''}`}
+          color={
+            justCopied ? 'var(--color-green)' : 'var(--color-action-chip)'
+          }
+        >
+          {justCopied ? (
+            <CheckIcon className="h-[1em] w-[1em]" />
+          ) : (
+            <CopyIcon className="h-[1em] w-[1em]" />
+          )}
+        </IconChip>
+      </button>
       {/* The Showdown-style setup (boosts, investment in stat points, items,
-          field), without the damage numbers that the rows below show. */}
-      <div className="text-text-heading mb-2 text-sm font-medium">
-        {formatCalcSetup(result.desc)}
-        {moveBP !== undefined && ` (${moveBP} BP)`}
+          field), without the damage numbers that the rows below show. Right
+          padding keeps long setups clear of the copy button. */}
+      <div className="text-text-heading mb-2 pr-8 text-sm font-medium">
+        {setup}
       </div>
       <div
         key={`${result.range[0]}-${result.range[1]}`}
@@ -136,6 +183,6 @@ export const CalcSummarySection = () => {
         {result.range[0]} to {result.range[1]} damage out of{' '}
         {result.defenderMaxHp} HP
       </div>
-    </>
+    </div>
   )
 }

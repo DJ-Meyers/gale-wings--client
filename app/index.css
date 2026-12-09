@@ -32,6 +32,9 @@
   /* Neutral chip fill (ability, empty move slot, held-item badge); the
      light-mode value is overridden below. */
   --color-neutral-chip: var(--color-ink-chip);
+  /* Icon-only action chips (the calc copy button). Same as the neutral chip in
+     dark mode; the light-mode value is overridden below. */
+  --color-action-chip: var(--color-ink-chip);
 
   --color-bg: var(--color-ink);
   --color-surface: var(--color-ink-raised);
@@ -195,6 +198,10 @@ body {
      and a plain gray read as dead next to the vivid move chips; this subtle
      blue-gray looks intentional and keeps the white label text legible. */
   --color-neutral-chip: #5b6470;
+  /* Action chips sit beside the bright blue swap chip on the gray panels; the
+     neutral-chip blue-gray reads too heavy there, so they use a lighter gray
+     that still keeps the white icon legible. */
+  --color-action-chip: #8a929c;
   /* Field underline needs a dark rule to show on the bright light-mode fill. */
   --color-field-underline: color-mix(
     in srgb,
