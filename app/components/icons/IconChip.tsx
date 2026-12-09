@@ -25,8 +25,10 @@ export const IconChip = ({
       {
         backgroundColor: color,
         '--icon-glow': color,
-        width: '1.3em',
-        height: '1.3em',
+        // 1.25em: exactly 20px at the default 16px text size, and still
+        // scales with the surrounding text. SwapIcon and WindIcon match it.
+        width: '1.25em',
+        height: '1.25em',
       } as CSSProperties
     }
     title={title}
