@@ -1,25 +1,26 @@
-interface Properties {
+import type { ComponentProps } from 'react'
+
+import { fieldClass, type FieldSize } from '~/components/fields/fieldClasses'
+
+type Properties = Omit<
+  ComponentProps<'input'>,
+  'value' | 'onChange' | 'size' | 'type'
+> & {
   value: number
   onChange: (value: number) => void
-  min?: number
-  max?: number
-  step?: number
-  className?: string
+  size?: FieldSize
 }
 
 export const NumberField = ({
   value,
   onChange,
-  min,
-  max,
-  step,
   className,
+  size,
+  ...rest
 }: Properties) => (
   <input
-    className={className}
-    max={max}
-    min={min}
-    step={step}
+    {...rest}
+    className={fieldClass(size, className)}
     type="number"
     value={value}
     onChange={(e) => onChange(Number(e.target.value))}

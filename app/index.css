@@ -60,6 +60,12 @@
     var(--color-text-muted) 25%,
     transparent
   );
+  /* Resting underline on text-entry fields (see fields/fieldClasses.ts). */
+  --color-field-underline: color-mix(
+    in srgb,
+    var(--color-white) 20%,
+    transparent
+  );
   --color-text-dim: color-mix(in srgb, var(--color-text) 60%, transparent);
   --color-text-faint: color-mix(in srgb, var(--color-text) 40%, transparent);
   --color-text-heading: var(--color-text);
@@ -189,6 +195,12 @@ body {
      and a plain gray read as dead next to the vivid move chips; this subtle
      blue-gray looks intentional and keeps the white label text legible. */
   --color-neutral-chip: #5b6470;
+  /* Field underline needs a dark rule to show on the bright light-mode fill. */
+  --color-field-underline: color-mix(
+    in srgb,
+    var(--color-charcoal) 30%,
+    transparent
+  );
   /* KO tier colors double as small text (text-ko-*) and panel accents
      (border-l-ko-*). The ramp steps green → greenish-yellow → yellow → orange →
      red. On the gray light panel the dark-mode yellow/yellow-green hues wash out

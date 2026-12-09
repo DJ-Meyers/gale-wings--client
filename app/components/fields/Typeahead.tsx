@@ -1,9 +1,19 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 
 import { FieldLabel } from '~/components/fields/FieldLabel'
+import {
+  FIELD_CHEVRON_CLASS,
+  FIELD_CHEVRON_PADDING_CLASS,
+  fieldClass,
+} from '~/components/fields/fieldClasses'
+import { ChevronDownIcon } from '~/components/icons'
 
-const INPUT_CLASS =
-  'block w-full rounded px-2 py-1.5 text-sm font-normal focus:ring-2 focus:outline-none bg-slate border-l-(--field-accent) border-l-4 focus:ring-(--field-accent)/30'
+// Right padding leaves room for the dropdown chevron. font-normal keeps the
+// value regular-weight even when a parent sets a bolder font.
+const INPUT_CLASS = fieldClass(
+  'md',
+  `font-normal ${FIELD_CHEVRON_PADDING_CLASS.md}`,
+)
 
 // Normalize a query or an option label for matching: strip diacritics,
 // lowercase, and drop everything that is not a letter or a digit. Champions
@@ -57,6 +67,8 @@ export const Typeahead = ({
   const [filterActive, setFilterActive] = useState(false)
   const containerReference = useRef<HTMLDivElement>(null)
   const listReference = useRef<HTMLUListElement>(null)
+  const inputReference = useRef<HTMLInputElement>(null)
+  const inputId = useId()
   // Set on focus so the next mouseup preserves the select-all instead of
   // collapsing it to a caret (see onMouseUp).
   const selectAllOnMouseUp = useRef(false)
@@ -101,6 +113,22 @@ export const Typeahead = ({
     setFilterActive(false)
     selectAllOnMouseUp.current = true
     e.currentTarget.select()
+  }
+
+  // The chevron toggles the list, and flips (animated) while the list is open. preventDefault on mousedown keeps focus in
+  // the input (no blur/refocus flicker). Focusing the input opens the list via
+  // handleFocus; setOpen(true) also covers an input that already has focus
+  // but was closed with Escape.
+  const handleChevronMouseDown = (e: React.MouseEvent) => {
+    e.preventDefault()
+    if (disabled) return
+    if (open) {
+      setOpen(false)
+      setHighlightIndex(-1)
+      return
+    }
+    inputReference.current?.focus()
+    setOpen(true)
   }
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -172,27 +200,36 @@ export const Typeahead = ({
       className={`relative ${compact ? 'mb-1' : 'mb-3'} ${className ?? ''}`}
       ref={containerReference}
     >
-      <FieldLabel>{label}</FieldLabel>
-      <input
-        autoComplete="off"
-        className={`${INPUT_CLASS} ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
-        disabled={disabled}
-        placeholder={placeholder}
-        type="text"
-        value={query}
-        onChange={handleInputChange}
-        onFocus={handleFocus}
-        onKeyDown={handleKeyDown}
-        onMouseUp={(e) => {
-          // A focusing click's mouseup would collapse the onFocus select-all to
-          // a caret; suppress it once so the selection (and overwrite-on-type)
-          // survives. Later clicks place the caret normally.
-          if (selectAllOnMouseUp.current) {
-            e.preventDefault()
-            selectAllOnMouseUp.current = false
-          }
-        }}
-      />
+      <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
+      <div className="relative">
+        <input
+          autoComplete="off"
+          className={INPUT_CLASS}
+          disabled={disabled}
+          id={inputId}
+          ref={inputReference}
+          placeholder={placeholder}
+          type="text"
+          value={query}
+          onChange={handleInputChange}
+          onFocus={handleFocus}
+          onKeyDown={handleKeyDown}
+          onMouseUp={(e) => {
+            // A focusing click's mouseup would collapse the onFocus select-all to
+            // a caret; suppress it once so the selection (and overwrite-on-type)
+            // survives. Later clicks place the caret normally.
+            if (selectAllOnMouseUp.current) {
+              e.preventDefault()
+              selectAllOnMouseUp.current = false
+            }
+          }}
+        />
+        <ChevronDownIcon
+          aria-hidden="true"
+          className={`text-text-muted absolute top-1/2 -translate-y-1/2 transition duration-150 motion-reduce:transition-none ${FIELD_CHEVRON_CLASS.md} ${open && !disabled ? 'rotate-180' : ''} ${disabled ? 'cursor-not-allowed opacity-60' : 'hover:text-text cursor-pointer'}`}
+          onMouseDown={handleChevronMouseDown}
+        />
+      </div>
       {open && !disabled && (
         <ul
           className="bg-surface border-border absolute right-0 left-0 z-20 max-h-[200px] list-none overflow-y-auto rounded-b border border-t-0 shadow-md"

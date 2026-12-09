@@ -9,7 +9,7 @@ export const PokemonNotesField = () => {
   return (
     <div className="mb-3">
       <TextAreaField
-        className="border-border bg-surface focus:border-primary focus:ring-primary/20 w-full resize-y rounded border px-2 py-1.5 text-sm focus:ring-2 focus:outline-none"
+        className="resize-y"
         label="Notes"
         placeholder="Notes..."
         rows={2}
