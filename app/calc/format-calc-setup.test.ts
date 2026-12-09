@@ -2,7 +2,11 @@ import { describe, expect, it } from 'vitest'
 
 import { statPointToEv } from '@dj-meyers/gale-wings/calc'
 
-import { evToStatPoint, formatCalcSetup } from './format-calc-setup'
+import {
+  evToStatPoint,
+  formatCalcCopyText,
+  formatCalcSetup,
+} from './format-calc-setup'
 
 describe('evToStatPoint', () => {
   it('inverts statPointToEv for every legal stat-point value', () => {
@@ -46,6 +50,27 @@ describe('formatCalcSetup', () => {
   it('returns the text unchanged except for EVs when there is no damage section', () => {
     expect(formatCalcSetup('252 SpA Pokemon Move vs. 4 HP / 0 SpD Other')).toBe(
       '32 SpA Pokemon Move vs. 1 HP / 0 SpD Other',
+    )
+  })
+})
+
+describe('formatCalcCopyText', () => {
+  it('builds the full Showdown-style line with our rounding', () => {
+    expect(
+      formatCalcCopyText(
+        '+2 10+ Atk Dondozo Earthquake vs. 32 HP / 0 Def Kingambit in Grassy Terrain',
+        [56, 68],
+        207,
+        '72% chance to 4HKO after Grassy Terrain recovery',
+      ),
+    ).toBe(
+      '+2 10+ Atk Dondozo Earthquake vs. 32 HP / 0 Def Kingambit in Grassy Terrain: 56-68 (27.1 - 32.9%) -- 72% chance to 4HKO after Grassy Terrain recovery',
+    )
+  })
+
+  it('leaves out the KO part when there is no KO chance', () => {
+    expect(formatCalcCopyText('A vs. B', [0, 0], 100, '')).toBe(
+      'A vs. B: 0-0 (0.0 - 0.0%)',
     )
   })
 })

@@ -30,3 +30,21 @@ export const formatCalcSetup = (desc: string): string => {
       `${evToStatPoint(Number(ev))}${mark} ${stat}`,
   )
 }
+
+// Percent of max HP, one decimal, matching the result card's big number.
+export const formatPercent = (damage: number, maxHp: number): string =>
+  ((damage / maxHp) * 100).toFixed(1)
+
+// The full Showdown-style line for the clipboard: the setup (in stat points),
+// then damage, percent (our rounding), and KO chance.
+//   "<setup>: 56-68 (27.1 - 32.9%) -- 72% chance to 4HKO after ..."
+export const formatCalcCopyText = (
+  setup: string,
+  range: [number, number],
+  maxHp: number,
+  koChance: string,
+): string => {
+  const [lo, hi] = range
+  const line = `${setup}: ${lo}-${hi} (${formatPercent(lo, maxHp)} - ${formatPercent(hi, maxHp)}%)`
+  return koChance ? `${line} -- ${koChance}` : line
+}
