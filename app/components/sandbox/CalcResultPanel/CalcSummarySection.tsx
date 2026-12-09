@@ -16,7 +16,12 @@ import {
   conditionalBasePower,
   type CalcSide,
 } from '@dj-meyers/gale-wings/calc'
-import { CheckIcon, CopyIcon } from '~/components/icons'
+import {
+  preloadCalcImageSprites,
+  renderCalcImage,
+} from '~/calc/render-calc-image'
+import { shareImage } from '~/calc/share-image'
+import { CheckIcon, CopyIcon, ShareIcon } from '~/components/icons'
 import { IconChip } from '~/components/icons/IconChip'
 import { useTimedFlag } from '~/hooks/useTimedFlag'
 import { useSandboxStore } from '~/sandbox/store'
@@ -35,6 +40,16 @@ export const CalcSummarySection = () => {
   const isSingleTarget = useSandboxStore((s) => s.isSingleTarget)
   const setKoTier = useSandboxStore((s) => s.setKoTier)
   const [justCopied, markCopied] = useTimedFlag(1500)
+  const [justShared, markShared] = useTimedFlag(1500)
+
+  // Load the sprites and items before the share click, so the image renders
+  // without a network wait (iOS cancels the share sheet after a slow await).
+  useEffect(() => {
+    preloadCalcImageSprites(
+      { species: attacker.species, item: attacker.item ?? '' },
+      { species: defender.species, item: defender.item ?? '' },
+    )
+  }, [attacker.species, attacker.item, defender.species, defender.item])
 
   const attackerDeferred = useDeferredValue(attacker)
   const defenderDeferred = useDeferredValue(defender)
@@ -135,35 +150,90 @@ export const CalcSummarySection = () => {
     }
   }
 
+  const hpLine = `${result.range[0]} to ${result.range[1]} damage out of ${result.defenderMaxHp} HP`
+
+  const shareCalc = async () => {
+    // Start the render here and pass the pending blob, so the clipboard write
+    // still counts as part of the click (Safari requires that).
+    const image = renderCalcImage({
+      attackerSpecies: attacker.species,
+      attackerItem: attacker.item ?? '',
+      defenderSpecies: defender.species,
+      defenderItem: defender.item ?? '',
+      move: attackerParams.move,
+      // The type the move hit with (Weather Ball, Terrain Pulse, -ate
+      // abilities, and more), not its dex type.
+      moveType: result.moveType,
+      setup,
+      range: formatRange(result.range, result.defenderMaxHp),
+      koChance: result.koChance,
+      hpLine,
+      koTier,
+    })
+    const fileName = `${attacker.species}-vs-${defender.species}`
+      .toLowerCase()
+      .replaceAll(/[^a-z0-9]+/g, '-')
+    try {
+      const outcome = await shareImage(image, `${fileName}.png`)
+      if (outcome === 'shared' || outcome === 'copied') markShared()
+      if (outcome === 'copied') toast.success('Calc image copied.')
+      if (outcome === 'downloaded') toast.success('Calc image downloaded.')
+    } catch {
+      toast.error('Could not make the calc image.')
+    }
+  }
+
   return (
     <div className="relative">
       {/* Same shape as the panel's swap button (a bare button around an
-          IconChip with a white icon), in the action-chip gray. The chip
-          turns green while the check mark confirms the copy. */}
-      <button
-        aria-label={justCopied ? 'Calc copied' : 'Copy calc'}
-        className="absolute top-0 right-0 cursor-pointer border-none bg-transparent p-0 leading-none"
-        title={justCopied ? 'Copied' : 'Copy calc'}
-        type="button"
-        onClick={copyCalc}
-      >
-        <IconChip
-          className={`text-white ${justCopied ? 'done-pop' : ''}`}
-          color={
-            justCopied ? 'var(--color-green)' : 'var(--color-action-chip)'
-          }
+          IconChip with a white icon), in the action-chip gray. Each chip
+          turns green while its check mark confirms the action. */}
+      <div className="absolute top-0 right-0 flex gap-1">
+        <button
+          aria-label={justShared ? 'Calc image shared' : 'Share calc image'}
+          className="cursor-pointer border-none bg-transparent p-0 leading-none"
+          title={justShared ? 'Shared' : 'Share calc image'}
+          type="button"
+          onClick={shareCalc}
         >
-          {justCopied ? (
-            <CheckIcon className="h-[1em] w-[1em]" />
-          ) : (
-            <CopyIcon className="h-[1em] w-[1em]" />
-          )}
-        </IconChip>
-      </button>
+          <IconChip
+            className={`text-white ${justShared ? 'done-pop' : ''}`}
+            color={
+              justShared ? 'var(--color-green)' : 'var(--color-action-chip)'
+            }
+          >
+            {justShared ? (
+              <CheckIcon className="h-[1em] w-[1em]" />
+            ) : (
+              <ShareIcon className="h-[1em] w-[1em]" />
+            )}
+          </IconChip>
+        </button>
+        <button
+          aria-label={justCopied ? 'Calc copied' : 'Copy calc'}
+          className="cursor-pointer border-none bg-transparent p-0 leading-none"
+          title={justCopied ? 'Copied' : 'Copy calc'}
+          type="button"
+          onClick={copyCalc}
+        >
+          <IconChip
+            className={`text-white ${justCopied ? 'done-pop' : ''}`}
+            color={
+              justCopied ? 'var(--color-green)' : 'var(--color-action-chip)'
+            }
+          >
+            {justCopied ? (
+              <CheckIcon className="h-[1em] w-[1em]" />
+            ) : (
+              <CopyIcon className="h-[1em] w-[1em]" />
+            )}
+          </IconChip>
+        </button>
+      </div>
       {/* The Showdown-style setup (boosts, investment in stat points, items,
           field), without the damage numbers that the rows below show. Right
-          padding keeps long setups clear of the copy button. */}
-      <div className="text-text-heading mb-2 pr-8 text-sm font-medium">
+          padding keeps long setups clear of the share and copy buttons. */}
+      <div className="text-text-heading mb-2 pr-14 text-sm font-medium">
         {setup}
       </div>
       <div
@@ -180,8 +250,7 @@ export const CalcSummarySection = () => {
         </div>
       )}
       <div className="text-text-muted mt-1 text-sm tabular-nums">
-        {result.range[0]} to {result.range[1]} damage out of{' '}
-        {result.defenderMaxHp} HP
+        {hpLine}
       </div>
     </div>
   )

@@ -3,17 +3,21 @@ import { ITEM_SPRITE_SLUGS, toSlug } from '~/data/itemSpriteNames'
 
 const SPRITE_BASE = 'https://img.pokemondb.net/sprites/items'
 
+// Champions-legal items all resolve to a locally-hosted sprite (one
+// consistent art style); anything unmapped falls back to PokemonDB.
+export const itemSpriteUrl = (item: string): string => {
+  const slug = ITEM_SPRITE_SLUGS[item]
+  return slug
+    ? `/assets/items/${slug}.png`
+    : `${SPRITE_BASE}/${toSlug(item)}.png`
+}
+
 const ItemIconInner = ({ item }: { item: string }) => {
   const [failed, setFailed] = useState(false)
 
   if (!item || failed) return null
 
-  // Champions-legal items all resolve to a locally-hosted sprite (one
-  // consistent art style); anything unmapped falls back to PokemonDB.
-  const slug = ITEM_SPRITE_SLUGS[item]
-  const src = slug
-    ? `/assets/items/${slug}.png`
-    : `${SPRITE_BASE}/${toSlug(item)}.png`
+  const src = itemSpriteUrl(item)
 
   return (
     <img
