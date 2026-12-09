@@ -2,8 +2,10 @@ import { useEffect, useRef } from 'react'
 
 import { TextAreaField } from '~/components/fields/TextAreaField'
 import { CalculatorIcon } from '~/components/icons'
+import { useQuickCalcDemo } from '~/components/sandbox/quickCalcDemo'
 import { useParseVs } from '~/hooks/api/data'
 import { useDebouncedValue } from '~/hooks/useDebouncedValue'
+import { DEFAULT_SANDBOX_INPUT } from '~/sandbox/defaults'
 import { useSandboxStore } from '~/sandbox/store'
 
 const PARSE_DEBOUNCE_MS = 300
@@ -45,6 +47,8 @@ export const VsParseInput = () => {
     return () => window.removeEventListener('resize', resize)
   }, [input])
 
+  useQuickCalcDemo(textareaRef)
+
   return (
     <div className="flex flex-col gap-2">
       <div className="relative">
@@ -54,6 +58,12 @@ export const VsParseInput = () => {
           aria-label="Quick Calc"
           id="vs-input"
           rows={1}
+          // Calc shorthand ("KG", "ZardY", "Dozo") is not prose: spellcheck
+          // only underlines every alias in red, and mobile keyboards would
+          // autocorrect or capitalize the aliases.
+          spellCheck={false}
+          autoCorrect="off"
+          autoCapitalize="off"
           value={input}
           onChange={setInput}
           onKeyDown={(e) => {
@@ -61,7 +71,7 @@ export const VsParseInput = () => {
             // the field a single logical line instead of inserting newlines.
             if (e.key === 'Enter') e.preventDefault()
           }}
-          placeholder="32+ Basc LR3 vs 24/14 ZardY"
+          placeholder={DEFAULT_SANDBOX_INPUT}
           className="resize-none overflow-hidden pr-10 font-mono leading-relaxed"
           size="lg"
         />
