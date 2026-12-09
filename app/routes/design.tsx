@@ -50,6 +50,11 @@ const BASE_PALETTE: SwatchSpec[] = [
   { name: 'slate', token: '--color-slate' },
   { name: 'charcoal', token: '--color-charcoal' },
   { name: 'carbon', token: '--color-carbon' },
+  { name: 'ink', token: '--color-ink', note: 'dark bg' },
+  { name: 'ink-raised', token: '--color-ink-raised', note: 'dark surface' },
+  { name: 'ink-field', token: '--color-ink-field', note: 'dark input fill' },
+  { name: 'ink-hover', token: '--color-ink-hover', note: 'dark hover' },
+  { name: 'ink-chip', token: '--color-ink-chip', note: 'dark neutral chip' },
 ]
 
 const SEMANTIC_PALETTE: SwatchSpec[] = [

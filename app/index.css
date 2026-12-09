@@ -17,16 +17,25 @@
   --color-white: #f7f9fb;
   --color-light-gray: #aeb0b2;
   --color-ash: #837a73;
-  --color-slate: #4e4c4c;
   --color-charcoal: #403c3b;
-  /* Neutral chip fill (ability, empty move slot, held-item badge). Mid-gray in
-     dark mode; the light-mode value is overridden below. */
-  --color-neutral-chip: #4e4c4c;
   --color-carbon: #2a2a2a;
+  /* "Ink" dark-mode neutrals: cool near-blacks with clear value steps, so
+     panels separate from the page and the warm orange/yellow accents pop.
+     The warm grays above stay for light-mode text and borders. */
+  --color-ink: #111214;
+  --color-ink-raised: #1c1d21;
+  --color-ink-field: #2a2b31;
+  --color-ink-hover: #33353c;
+  --color-ink-chip: #3d3f47;
+  /* Slate is the input-field fill (bg-slate); light mode overrides it below. */
+  --color-slate: var(--color-ink-field);
+  /* Neutral chip fill (ability, empty move slot, held-item badge); the
+     light-mode value is overridden below. */
+  --color-neutral-chip: var(--color-ink-chip);
 
-  --color-bg: var(--color-carbon);
-  --color-surface: var(--color-charcoal);
-  --color-surface-hover: var(--color-ash);
+  --color-bg: var(--color-ink);
+  --color-surface: var(--color-ink-raised);
+  --color-surface-hover: var(--color-ink-hover);
   --color-text: var(--color-white);
   --color-text-muted: var(--color-light-gray);
   --color-primary: var(--color-bright-orange);
