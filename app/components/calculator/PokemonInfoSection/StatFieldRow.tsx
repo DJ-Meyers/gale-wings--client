@@ -12,8 +12,9 @@ interface Properties {
   onStatPointChange: (value: number) => void
 }
 
-const inputClass =
-  'bg-slate text-text focus:ring-(--field-accent)/30 min-w-16 flex-1 rounded-r px-2 py-1.5 text-sm focus:ring-2 focus:outline-none'
+// Layout only; the look comes from NumberField. Square left corners butt
+// against the stat chip.
+const inputClass = 'min-w-16 flex-1 rounded-l-none'
 
 export const StatFieldRow = ({
   stat,
