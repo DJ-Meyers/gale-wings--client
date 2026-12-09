@@ -14,6 +14,7 @@ describe('classifyKoTier', () => {
         range: [0, 0],
         koChance: '',
         defenderMaxHp: 0,
+        moveType: undefined,
       }),
     ).toBe(5)
   })
@@ -25,6 +26,7 @@ describe('classifyKoTier', () => {
         range: [0, 0],
         koChance: 'guaranteed OHKO',
         defenderMaxHp: 0,
+        moveType: undefined,
       }),
     ).toBe(0)
   })
@@ -36,6 +38,7 @@ describe('classifyKoTier', () => {
         range: [0, 0],
         koChance: 'guaranteed 2HKO',
         defenderMaxHp: 0,
+        moveType: undefined,
       }),
     ).toBe(2)
   })
