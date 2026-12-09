@@ -2,6 +2,7 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { useMemo, useState, type FormEvent } from 'react'
 
 import { PokemonWithItemIcon } from '~/components/icons'
+import { TextField } from '~/components/fields/TextField'
 import { Button } from '~/components/ui/Button'
 import {
   useCreateTeam,
@@ -113,13 +114,15 @@ const TeamsPage = () => {
       <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="text-2xl font-bold">Teams</h1>
         <form className="flex gap-2" onSubmit={handleCreate}>
-          <input
-            className="bg-surface border-border rounded border px-3 py-1.5 text-sm"
-            maxLength={MAX_TEAM_NAME}
-            placeholder="New team name"
-            value={newName}
-            onChange={(e) => setNewName(e.target.value)}
-          />
+          <div className="w-56">
+            <TextField
+              aria-label="New team name"
+              maxLength={MAX_TEAM_NAME}
+              placeholder="New team name"
+              value={newName}
+              onChange={setNewName}
+            />
+          </div>
           <Button
             disabled={
               isCreateTeamPending ||

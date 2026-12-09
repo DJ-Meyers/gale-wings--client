@@ -4,6 +4,8 @@ import { useState } from 'react'
 import { PokemonIcon } from '~/components/icons/PokemonIcon'
 import { useListLibrary } from '~/hooks/api/pokemon'
 import { useDebouncedValue } from '~/hooks/useDebouncedValue'
+import { SelectField } from '~/components/fields/SelectField'
+import { TextField } from '~/components/fields/TextField'
 
 type SortBy = 'recent' | 'name' | 'species'
 
@@ -31,24 +33,25 @@ const PokemonLibraryPage = () => {
       </div>
 
       <div className="mb-4 flex items-center gap-2">
-        <input
-          className="bg-surface border-border flex-1 rounded border px-3 py-1.5 text-sm"
-          placeholder="Search by name, species, item, or ability…"
-          type="search"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+        <div className="min-w-0 flex-1">
+          <TextField
+            aria-label="Search library"
+            placeholder="Search by name, species, item, or ability…"
+            type="search"
+            value={search}
+            onChange={setSearch}
+          />
+        </div>
         <label className="text-text-dim flex items-center gap-2 text-xs">
           Sort
-          <select
-            className="bg-surface border-border rounded border px-2 py-1.5 text-sm"
+          <SelectField
             value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as SortBy)}
+            onChange={(v) => setSortBy(v as SortBy)}
           >
             <option value="recent">Recent</option>
             <option value="name">Name</option>
             <option value="species">Species</option>
-          </select>
+          </SelectField>
         </label>
       </div>
 
