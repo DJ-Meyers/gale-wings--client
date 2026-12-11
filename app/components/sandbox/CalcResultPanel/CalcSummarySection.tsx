@@ -14,7 +14,6 @@ import {
 } from '~/calc/classify-ko-range'
 import {
   computeDamage,
-  conditionalBasePower,
   type CalcSide,
 } from '@dj-meyers/gale-wings/calc'
 import {
@@ -92,10 +91,6 @@ export const CalcSummarySection = () => {
 
   const koTier = classifyKoTier(result)
 
-  // Condition-driven moves get their base power via overrides, which the calc's
-  // desc() never surfaces — echo it in the title so the hidden input is visible.
-  const moveBP = conditionalBasePower(attackerParams.move, attackerConditions)
-
   // Hold the result back briefly on first load so it doesn't slam in before
   // the user has oriented; later recalcs render immediately.
   const [ready, setReady] = useState(false)
@@ -134,7 +129,9 @@ export const CalcSummarySection = () => {
     )
   }
 
-  const setup = `${formatCalcSetup(result.desc)}${moveBP === undefined ? '' : ` (${moveBP} BP)`}`
+  // desc already names an overridden base power (Last Respects, Rage Fist,
+  // doubled moves) after the move name, as "(200 BP)".
+  const setup = formatCalcSetup(result.desc)
 
   const copyCalc = async () => {
     const text = formatCalcCopyText(
