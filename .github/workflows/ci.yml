@@ -1,0 +1,42 @@
+name: CI
+
+# Typecheck and test every pull request, including the Dependabot bump PRs,
+# so a dependency bump that breaks the build cannot merge unseen.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@dj-meyers'
+
+      # The built-in token reads the @dj-meyers packages, as in the other
+      # workflows. On Dependabot PRs it is read-only, which is enough.
+      - run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - run: pnpm typecheck
+
+      - run: pnpm test
