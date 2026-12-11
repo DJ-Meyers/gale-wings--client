@@ -12,8 +12,8 @@ importers:
         specifier: ^6.1.0
         version: 6.7.2(react-dom@19.2.6(react@19.2.6))(react@19.2.6)
       '@dj-meyers/gale-wings':
-        specifier: ^4.2.0
-        version: 4.2.0
+        specifier: ^4.2.1
+        version: 4.2.1
       '@dj-meyers/gale-wings--api-types':
         specifier: ^3.0.0
         version: 3.0.0
@@ -216,8 +216,8 @@ packages:
   '@dj-meyers/gale-wings--api-types@3.0.0':
     resolution: {integrity: sha512-vLKNLOyQp87Vrg+YHS9F3tyND1QW+46Zv0B43NfEuIFU46JsRW4Y8mkuSY9XQXPJbaP9aQSXiTfP8no0sTY8ng==, tarball: https://npm.pkg.github.com/download/@dj-meyers/gale-wings--api-types/3.0.0/764f6aed8f70681b119469c30c918598e1b7fc31}
 
-  '@dj-meyers/gale-wings@4.2.0':
-    resolution: {integrity: sha512-gy2fgCvK/5PK0Vo1QY/A0b/ROl4WZafMrQubtP5c8l/eXxVeefgDEn4wJJriCDvvkFbmWNMRu9XYQJyTuEKAWA==, tarball: https://npm.pkg.github.com/download/@dj-meyers/gale-wings/4.2.0/405c5bc6fda922067e396d3f12f7f3c86e0967ba}
+  '@dj-meyers/gale-wings@4.2.1':
+    resolution: {integrity: sha512-riKJBxkttgzidlxg9NblcsI4OnALvHC0ocCos4nYkqgWWge6VxenzHuf9T24XsJx20Lit+www1ACyLd50PeC1w==, tarball: https://npm.pkg.github.com/download/@dj-meyers/gale-wings/4.2.1/33ca53a94f4282e177ce92f2be05807698614737}
 
   '@esbuild/aix-ppc64@0.27.7':
     resolution: {integrity: sha512-EKX3Qwmhz1eMdEJokhALr0YiD0lhQNwDqkPYyPhiSwKrh7/4KRjQc04sZ8db+5DVVnZ1LmbNDI1uAMPEUBnQPg==}
@@ -1711,7 +1711,7 @@ snapshots:
 
   '@dj-meyers/gale-wings--api-types@3.0.0': {}
 
-  '@dj-meyers/gale-wings@4.2.0':
+  '@dj-meyers/gale-wings@4.2.1':
     dependencies:
       '@pkmn/data': 0.11.2
       '@pkmn/dex': 0.11.2

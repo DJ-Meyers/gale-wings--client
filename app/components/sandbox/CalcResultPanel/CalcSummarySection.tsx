@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import {
   formatCalcCopyText,
   formatCalcSetup,
+  formatKoChance,
   formatPercent,
 } from '~/calc/format-calc-setup'
 import {
@@ -150,6 +151,7 @@ export const CalcSummarySection = () => {
     }
   }
 
+  const koLine = formatKoChance(result.koChance, result.range[1])
   const hpLine = `${result.range[0]} to ${result.range[1]} damage out of ${result.defenderMaxHp} HP`
 
   const shareCalc = async () => {
@@ -166,7 +168,7 @@ export const CalcSummarySection = () => {
       moveType: result.moveType,
       setup,
       range: formatRange(result.range, result.defenderMaxHp),
-      koChance: result.koChance,
+      koChance: koLine,
       hpLine,
       koTier,
     })
@@ -232,8 +234,10 @@ export const CalcSummarySection = () => {
       </div>
       {/* The Showdown-style setup (boosts, investment in stat points, items,
           field), without the damage numbers that the rows below show. Right
-          padding keeps long setups clear of the share and copy buttons. */}
-      <div className="text-text-heading mb-2 pr-14 text-sm font-medium">
+          padding keeps long setups clear of the share and copy buttons.
+          min-h-5 holds one line (text-sm) when the setup is empty: the calc
+          gives no desc for an immune hit. */}
+      <div className="text-text-heading mb-2 min-h-5 pr-14 text-sm font-medium">
         {setup}
       </div>
       <div
@@ -242,13 +246,13 @@ export const CalcSummarySection = () => {
       >
         {formatRange(result.range, result.defenderMaxHp)}
       </div>
-      {result.koChance && (
-        <div
-          className={`mt-1 text-sm font-medium tabular-nums ${KO_TIER_COLORS_OFFENSIVE[koTier]}`}
-        >
-          {result.koChance}
-        </div>
-      )}
+      {/* Always rendered, with a fallback when the calc gives no KO text,
+          so the card keeps its height when the result changes. */}
+      <div
+        className={`mt-1 text-sm font-medium tabular-nums ${KO_TIER_COLORS_OFFENSIVE[koTier]}`}
+      >
+        {koLine}
+      </div>
       <div className="text-text-muted mt-1 text-sm tabular-nums">
         {hpLine}
       </div>

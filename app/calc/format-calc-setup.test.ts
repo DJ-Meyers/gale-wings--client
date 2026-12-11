@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { statPointToEv } from '@dj-meyers/gale-wings/calc'
 
 import {
+  formatKoChance,
   evToStatPoint,
   formatCalcCopyText,
   formatCalcSetup,
@@ -51,6 +52,20 @@ describe('formatCalcSetup', () => {
     expect(formatCalcSetup('252 SpA Pokemon Move vs. 4 HP / 0 SpD Other')).toBe(
       '32 SpA Pokemon Move vs. 1 HP / 0 SpD Other',
     )
+  })
+})
+
+describe('formatKoChance', () => {
+  it('keeps the calc text when there is one', () => {
+    expect(formatKoChance('guaranteed 2HKO', 120)).toBe('guaranteed 2HKO')
+  })
+
+  it('falls back when the move cannot KO within 9 hits', () => {
+    expect(formatKoChance('', 12)).toBe('Potential 10HKO or worse')
+  })
+
+  it('falls back for an immune hit', () => {
+    expect(formatKoChance('', 0)).toBe('No damage')
   })
 })
 
