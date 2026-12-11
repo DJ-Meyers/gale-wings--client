@@ -35,6 +35,13 @@ export const formatCalcSetup = (desc: string): string => {
 export const formatPercent = (damage: number, maxHp: number): string =>
   ((damage / maxHp) * 100).toFixed(1)
 
+// The KO line under the damage range. @smogon/calc gives empty text when the
+// move cannot KO within 9 hits (about 11% of max HP or less per hit) and for
+// an immune hit. The line keeps a fallback in those cases, so the result card
+// keeps its height when the calc changes, for example on an attacker swap.
+export const formatKoChance = (koChance: string, maxDamage: number): string =>
+  koChance || (maxDamage === 0 ? 'No damage' : 'Potential 10HKO or worse')
+
 // The full Showdown-style line for the clipboard: the setup (in stat points),
 // then damage, percent (our rounding), and KO chance.
 //   "<setup>: 56-68 (27.1 - 32.9%) -- 72% chance to 4HKO after ..."

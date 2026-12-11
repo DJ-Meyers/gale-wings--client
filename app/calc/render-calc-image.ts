@@ -254,7 +254,7 @@ export const renderCalcImage = async (input: CalcImageInput): Promise<Blob> => {
   const spriteY = 44
   const setupY = spriteY + SPRITE_SIZE + 52
   const rangeY = setupY + (setupLines.length - 1) * 38 + 112
-  const koY = input.koChance ? rangeY + 48 : rangeY
+  const koY = rangeY + 48
   const hpY = koY + 42
   const height = hpY + BOTTOM_PAD
 
@@ -306,10 +306,8 @@ export const renderCalcImage = async (input: CalcImageInput): Promise<Blob> => {
   ctx.font = font(700, 84)
   ctx.fillText(input.range, PAD, rangeY)
 
-  if (input.koChance) {
-    ctx.font = font(500, 32)
-    ctx.fillText(input.koChance, PAD, koY)
-  }
+  ctx.font = font(500, 32)
+  ctx.fillText(input.koChance, PAD, koY)
 
   ctx.fillStyle = TEXT_MUTED
   ctx.font = font(400, 26)
