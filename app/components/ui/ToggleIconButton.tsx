@@ -4,6 +4,11 @@ import { type ReactNode } from 'react'
 // active it gets a white inset ring plus a glow tinted to the icon's own color
 // (via the chip's --icon-glow variable); when off it dims; when disabled it
 // greys out. Used for the field-condition toggles in the calc result.
+//
+// The button is a flex container so the chip is a flex item, and the browser
+// ignores the chip's baseline `vertical-align`. Inline, a chip with text (the
+// multi-hit "2-5") aligns on that text's baseline, inside the chip, so it sat
+// lower than the SVG-only chips and made its row taller.
 export const ToggleIconButton = ({
   active,
   label,
@@ -24,7 +29,7 @@ export const ToggleIconButton = ({
     aria-pressed={active}
     disabled={disabled}
     onClick={onClick}
-    className={`rounded-sm text-2xl leading-none transition duration-100 ease-out [&>span]:transition [&>span]:duration-100 [&>span]:ease-out ${
+    className={`flex rounded-sm text-2xl leading-none transition duration-100 ease-out [&>span]:transition [&>span]:duration-100 [&>span]:ease-out ${
       disabled
         ? 'cursor-not-allowed opacity-20 grayscale [&>span]:!bg-neutral-500'
         : active
