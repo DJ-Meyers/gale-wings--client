@@ -7,6 +7,7 @@ import { usePokemonStats } from '~/hooks/calc/usePokemonStats'
 import {
   MAX_TOTAL_SP,
   STAT_KEYS,
+  boostedStat,
   natureModifier,
   rawStatsFor,
 } from '~/utils/pokemonStats'
@@ -14,7 +15,8 @@ import {
 const natureMap = new Map(naturesList.map((n) => [n.name, n]))
 
 export const PokemonInfoStatPointInputs = () => {
-  const { pokemon, compact, onStatPointChange } = usePokemonStats()
+  const { pokemon, compact, onStatPointChange, boosts, onBoostChange } =
+    usePokemonStats()
   const { statPoints, nature } = pokemon
 
   const totalSp = STAT_KEYS.reduce((sum, key) => sum + statPoints[key], 0)
@@ -33,10 +35,27 @@ export const PokemonInfoStatPointInputs = () => {
             <StatFieldRow
               key={stat}
               natureMod={natureMod}
-              rawStat={rawStats ? rawStats[stat] : null}
+              // With boosts (the sandbox panels), the chip shows the stat in
+              // battle, after its stage. HP has no stage.
+              rawStat={
+                rawStats
+                  ? stat === 'hp'
+                    ? rawStats[stat]
+                    : boostedStat(rawStats[stat], boosts?.[stat] ?? 0)
+                  : null
+              }
               sp={statPoints[stat]}
               stat={stat}
               onStatPointChange={(value) => onStatPointChange(stat, value)}
+              boost={
+                onBoostChange && stat !== 'hp'
+                  ? {
+                      value: boosts?.[stat] ?? 0,
+                      onChange: (value) => onBoostChange(stat, value),
+                    }
+                  : undefined
+              }
+              boostLayout={!!onBoostChange}
             />
           )
         })}

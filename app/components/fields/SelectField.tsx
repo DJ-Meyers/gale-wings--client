@@ -17,6 +17,9 @@ type Properties = Omit<
   onChange: (value: string) => void
   label?: string
   size?: FieldSize
+  // The small chevron and its padding at any field height, for a narrow
+  // select whose options are short (a boost select: '+6').
+  dense?: boolean
 }
 
 // Native <select> in the shared field look. The native arrow is hidden
@@ -31,12 +34,14 @@ export const SelectField = ({
   className,
   label,
   size = 'md',
+  dense = false,
   id,
   children,
   ...rest
 }: Properties) => {
   const generatedId = useId()
   const selectId = id ?? generatedId
+  const chevronSize: FieldSize = dense ? 'sm' : size
 
   return (
     <div>
@@ -46,7 +51,7 @@ export const SelectField = ({
           {...rest}
           className={fieldClass(
             size,
-            `cursor-pointer appearance-none ${FIELD_CHEVRON_PADDING_CLASS[size]} ${className ?? ''}`,
+            `cursor-pointer appearance-none ${FIELD_CHEVRON_PADDING_CLASS[chevronSize]} ${className ?? ''}`,
           )}
           id={selectId}
           value={value}
@@ -56,7 +61,7 @@ export const SelectField = ({
         </select>
         <ChevronDownIcon
           aria-hidden="true"
-          className={`text-text-muted pointer-events-none absolute top-1/2 -translate-y-1/2 ${FIELD_CHEVRON_CLASS[size]}`}
+          className={`text-text-muted pointer-events-none absolute top-1/2 -translate-y-1/2 ${FIELD_CHEVRON_CLASS[chevronSize]}`}
         />
       </div>
     </div>
