@@ -1,3 +1,5 @@
+import { speciesAliases } from '@dj-meyers/gale-wings/aliases'
+
 import { Typeahead } from '~/components/fields/Typeahead'
 import { useListChampionsSpecies } from '~/hooks/api/data'
 
@@ -15,6 +17,7 @@ export const PokemonSelectField = ({
   const { species } = useListChampionsSpecies()
   return (
     <Typeahead
+      aliases={speciesAliases}
       compact={compact}
       label="Pokemon"
       options={species ?? []}

@@ -71,9 +71,11 @@ export const SandboxPokemonPanel = ({ side }: { side: Side }) => {
   }
 
   return (
+    // No overflow-hidden: the Typeahead lists (Move, Item, …) open below
+    // their field and must be free to extend past the panel's bottom edge.
     <section
       aria-labelledby={`panel-heading-${side}`}
-      className="border-border overflow-hidden rounded-lg border bg-gradient-to-b from-[color-mix(in_srgb,var(--color-white)_4%,var(--color-surface))] to-surface shadow-md"
+      className="border-border rounded-lg border bg-gradient-to-b from-[color-mix(in_srgb,var(--color-white)_4%,var(--color-surface))] to-surface shadow-md"
       style={
         {
           '--field-accent': isAttacker
@@ -147,6 +149,7 @@ export const SandboxPokemonPanel = ({ side }: { side: Side }) => {
             onChange={onNatureChange}
           />
           <AbilitySelectField
+            allowNone
             compact
             speciesAbilities={speciesAbilities ?? []}
             value={ability}
@@ -157,9 +160,11 @@ export const SandboxPokemonPanel = ({ side }: { side: Side }) => {
             value={item ?? ''}
             onChange={onItemChange}
           />
+          {/* Learnable moves first, then every other move: the calc guides
+              but does not limit (a move from Mimic, Metronome, …). */}
           <MoveSelectField
             compact
-            options={moveOverride.options}
+            learnableMoves={moveOverride.options}
             value={moveOverride.value}
             onChange={moveOverride.onChange}
           />

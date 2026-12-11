@@ -1,3 +1,5 @@
+import { itemAliases } from '@dj-meyers/gale-wings/aliases'
+
 import { Typeahead } from '~/components/fields/Typeahead'
 import { useListItems } from '~/hooks/api/data'
 
@@ -15,6 +17,7 @@ export const ItemSelectField = ({
   const { items } = useListItems()
   return (
     <Typeahead
+      aliases={itemAliases}
       allowEmpty
       compact={compact}
       emptyLabel="(none)"

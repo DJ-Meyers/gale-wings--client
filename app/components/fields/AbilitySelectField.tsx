@@ -8,6 +8,9 @@ interface Properties {
   onChange: (ability: string) => void
   speciesAbilities?: string[]
   compact?: boolean
+  // Offer '(none)' (an empty ability). Only for calc scenarios (the sandbox):
+  // a saved Pokémon must have a real Champions ability.
+  allowNone?: boolean
 }
 
 export const AbilitySelectField = ({
@@ -15,21 +18,25 @@ export const AbilitySelectField = ({
   onChange,
   speciesAbilities = [],
   compact,
+  allowNone = false,
 }: Properties) => {
   const { abilities } = useListAbilities()
 
-  const options = useMemo(() => {
-    const all = abilities ?? []
+  // The species' own abilities come first, then a divider, then '(none)'
+  // (if allowed), then every other ability.
+  const otherAbilities = useMemo(() => {
     const speciesSet = new Set(speciesAbilities)
-    const rest = all.filter((a) => !speciesSet.has(a))
-    return [...speciesAbilities, ...rest]
+    return (abilities ?? []).filter((a) => !speciesSet.has(a))
   }, [abilities, speciesAbilities])
 
   return (
     <Typeahead
+      allowEmpty={allowNone}
       compact={compact}
+      emptyLabel="(none)"
       label="Ability"
-      options={options}
+      leadingOptions={speciesAbilities}
+      options={otherAbilities}
       placeholder="Search abilities..."
       value={value}
       onChange={onChange}
