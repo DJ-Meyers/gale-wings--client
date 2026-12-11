@@ -1,0 +1,23 @@
+# Opens a PR when a new @dj-meyers package (the data package or api-types) is
+# published to GitHub Packages, so this repo stays on the same versions as
+# the other gale-wings repos. Other dependencies are not in scope.
+#
+# Auth: no registries block and no secret. Dependabot uses the same access
+# grants as GitHub Actions: each @dj-meyers package lists this repository
+# under "Manage Actions access" (Read). The scope's registry comes from the
+# checked-in .npmrc.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: daily
+    allow:
+      - dependency-name: '@dj-meyers/*'
+    groups:
+      dj-meyers:
+        patterns:
+          - '@dj-meyers/*'
+    commit-message:
+      prefix: deps
+    open-pull-requests-limit: 5
