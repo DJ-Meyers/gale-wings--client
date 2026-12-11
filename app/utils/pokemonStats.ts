@@ -46,6 +46,16 @@ export const formatStatSubLabel = (
 ): string =>
   sp ? `${sp}${natureMod ?? ''}` : natureMod ? `${label}${natureMod}` : label
 
+/**
+ * A stat after its stage boost (−6..+6), as in battle and in @smogon/calc's
+ * getModifiedStat: ×(2 + stage)/2 for a raise, ×2/(2 − stage) for a drop,
+ * rounded down. Stage 0 returns the stat unchanged.
+ */
+export const boostedStat = (stat: number, stage: number): number =>
+  stage >= 0
+    ? Math.floor((stat * (2 + stage)) / 2)
+    : Math.floor((stat * 2) / (2 - stage))
+
 const RAW_STATS_PARAMS: CalcParameters = {
   move: '',
   teraType: '',

@@ -38,11 +38,17 @@ export const StatDisplay = ({
 }) => {
   const { label, color, fill } = STAT_STYLES[stat]
   const radiusClass = flushRight ? 'rounded-l' : 'rounded'
-  const labeledSizeClass = flushRight ? 'h-[32px] w-[34px] shrink-0' : 'size-[34px] shrink-0'
+  // Flush against an input: stretch to the row height so the chip always
+  // matches the input next to it (34px for a panel field), not a fixed value.
+  // The smaller py keeps the chip's own content (30.5px) under the input
+  // height, so the input sets the row height.
+  const labeledSizeClass = flushRight
+    ? 'w-[34px] shrink-0 self-stretch py-1'
+    : 'size-[34px] shrink-0 py-1.5'
 
   return (
     <div
-      className={`stat-chip flex flex-col items-center justify-center px-2 py-1.5 ${radiusClass} ${variant === 'labeled' ? labeledSizeClass : ''} ${className ?? ''}`}
+      className={`stat-chip flex flex-col items-center justify-center px-2 ${variant === 'labeled' ? '' : 'py-1.5'} ${radiusClass} ${variant === 'labeled' ? labeledSizeClass : ''} ${className ?? ''}`}
       style={{ '--stat': color, '--stat-fill': fill } as CSSProperties}
     >
       {variant === 'labeled' ? (

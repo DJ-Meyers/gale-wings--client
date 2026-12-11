@@ -121,6 +121,14 @@ body {
   padding: 1rem;
 }
 
+/* On phones the layout container (px-5) is the only side padding, so the
+   panels get the width. Below the sm breakpoint, as in Layout.tsx. */
+@media (width < 40rem) {
+  body {
+    padding-inline: 0;
+  }
+}
+
 /* color-scheme follows the active mode (set on <html> via data-mode). Dark is
    the default for any unset/unknown value. */
 :root,

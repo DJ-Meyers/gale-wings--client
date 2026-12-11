@@ -33,6 +33,14 @@ export const SandboxPokemonPanel = ({ side }: { side: Side }) => {
   const setParams = useSandboxStore((s) =>
     isAttacker ? s.setAttackerParams : s.setDefenderParams,
   )
+  const boosts = useSandboxStore((s) =>
+    isAttacker
+      ? s.attackerCalcParameters.boosts
+      : s.defenderCalcParameters.boosts,
+  )
+  const setBoost = useSandboxStore((s) =>
+    isAttacker ? s.setAttackerBoost : s.setDefenderBoost,
+  )
   const swapAttackerDefender = useSandboxStore((s) => s.swapAttackerDefender)
   const { speciesAbilities } = useSpeciesAbilities(pokemon.species)
   const { learnableMoves } = useLearnableMoves(pokemon.species)
@@ -107,6 +115,8 @@ export const SandboxPokemonPanel = ({ side }: { side: Side }) => {
           onNatureChange,
           onAbilityChange,
           onItemChange,
+          boosts,
+          onBoostChange: setBoost,
           onStatPointChange: (stat, value) =>
             setPokemon({
               statPoints: { ...pokemon.statPoints, [stat]: value },

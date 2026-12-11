@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatStatSubLabel, natureModifier } from './pokemonStats'
+import {
+  boostedStat,
+  formatStatSubLabel,
+  natureModifier,
+} from './pokemonStats'
 
 // Adamant raises Atk and lowers SpA; Serious is neutral (names Spe for both).
 const ADAMANT = { plus: 'atk', minus: 'spa' }
@@ -45,5 +49,23 @@ describe('formatStatSubLabel', () => {
     expect(formatStatSubLabel(0, natureModifier(SERIOUS, 'spe'), 'Spe')).toBe(
       'Spe',
     )
+  })
+})
+
+describe('boostedStat', () => {
+  it('leaves the stat unchanged at stage 0', () => {
+    expect(boostedStat(143, 0)).toBe(143)
+  })
+
+  it('multiplies by (2 + stage) / 2 for a raise, rounded down', () => {
+    expect(boostedStat(143, 1)).toBe(214)
+    expect(boostedStat(143, 2)).toBe(286)
+    expect(boostedStat(143, 6)).toBe(572)
+  })
+
+  it('multiplies by 2 / (2 - stage) for a drop, rounded down', () => {
+    expect(boostedStat(143, -1)).toBe(95)
+    expect(boostedStat(143, -2)).toBe(71)
+    expect(boostedStat(143, -6)).toBe(35)
   })
 })
