@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 
 import { FieldLabel } from '~/components/fields/FieldLabel'
 import {
@@ -6,6 +13,10 @@ import {
   FIELD_CHEVRON_PADDING_CLASS,
   fieldClass,
 } from '~/components/fields/fieldClasses'
+import {
+  filterOptions as matchOptions,
+  normalizeAliases,
+} from '~/components/fields/typeaheadMatch'
 import { ChevronDownIcon } from '~/components/icons'
 
 // Right padding leaves room for the dropdown chevron. font-normal keeps the
@@ -15,24 +26,20 @@ const INPUT_CLASS = fieldClass(
   `font-normal ${FIELD_CHEVRON_PADDING_CLASS.md}`,
 )
 
-// Normalize a query or an option label for matching: strip diacritics,
-// lowercase, and drop everything that is not a letter or a digit. Champions
-// names carry punctuation that users rarely type exactly — "Farfetch’d" (U+2019)
-// vs "Farfetch'd" vs "farfetchd", "Mr. Rime", "Kommo-o", "Flabébé" — so both
-// sides go through it before the substring test. Same idea as @smogon/calc's
-// toID. (The first step is the built-in String#normalize, NFD form.)
-const normalizeQuery = (s: string): string =>
-  s
-    .normalize('NFD')
-    .replaceAll(/[\u0300-\u036F]/g, '')
-    .toLowerCase()
-    .replaceAll(/[^a-z0-9]/g, '')
-
 interface Properties {
   label: string
   value: string
   onChange: (value: string) => void
   options: readonly string[]
+  // A first group (for example the species' own abilities). When set, the
+  // list is: these options, a divider, the empty option (if allowEmpty),
+  // then `options`. The divider shows only when both sides have entries.
+  leadingOptions?: readonly string[]
+  // Short names keyed by option, from @dj-meyers/gale-wings/aliases
+  // (speciesAliases, itemAliases, moveAliases). An option also matches when
+  // one of its aliases contains the query: 'indd' finds both Indeedee forms
+  // ('indd', 'inddf'), 'bascf' finds only Basculegion-F.
+  aliases?: Readonly<Partial<Record<string, readonly string[]>>>
   placeholder?: string
   allowEmpty?: boolean
   emptyLabel?: string
@@ -47,6 +54,8 @@ export const Typeahead = ({
   value,
   onChange,
   options,
+  leadingOptions = [],
+  aliases,
   placeholder,
   allowEmpty = false,
   emptyLabel = '(none)',
@@ -77,15 +86,20 @@ export const Typeahead = ({
     setQuery(displayValue(value))
   }, [value, displayValue])
 
-  const normalizedQuery = normalizeQuery(query)
-  const filtered =
-    filterActive && normalizedQuery
-      ? options.filter((o) =>
-          normalizeQuery(displayValue(o)).includes(normalizedQuery),
-        )
-      : options
+  // Normalize the aliases once per alias map, not on every keystroke.
+  const normalizedAliases = useMemo(() => normalizeAliases(aliases), [aliases])
+  const filterOptions = (list: readonly string[]) =>
+    filterActive
+      ? matchOptions(list, query, normalizedAliases, displayValue)
+      : list
+  const leading = filterOptions(leadingOptions)
+  const rest = [...(allowEmpty ? [''] : []), ...filterOptions(options)]
 
-  const allItems = allowEmpty ? ['', ...filtered] : filtered
+  // Selectable entries only; the divider is not one, so the keyboard skips
+  // it. It renders before the entry at `dividerIndex`.
+  const allItems = [...leading, ...rest]
+  const dividerIndex =
+    leading.length > 0 && rest.length > 0 ? leading.length : -1
 
   const handleSelect = useCallback(
     (item: string) => {
@@ -173,7 +187,10 @@ export const Typeahead = ({
 
   useEffect(() => {
     if (highlightIndex >= 0 && listReference.current) {
-      const item = listReference.current.children[highlightIndex] as HTMLElement
+      // By data-index, not child position: the divider is also a child.
+      const item = listReference.current.querySelector<HTMLElement>(
+        `[data-index="${highlightIndex}"]`,
+      )
       item?.scrollIntoView({ block: 'nearest' })
     }
   }, [highlightIndex])
@@ -240,9 +257,20 @@ export const Typeahead = ({
               No matches
             </li>
           )}
-          {allItems.map((item, index) => (
+          {allItems.flatMap((item, index) => [
+            ...(index === dividerIndex
+              ? [
+                  <li
+                    aria-hidden
+                    className="border-border my-1 border-t"
+                    key="__divider__"
+                    role="separator"
+                  />,
+                ]
+              : []),
             <li
               className={`cursor-pointer px-2 py-1 text-sm ${index === highlightIndex ? 'bg-highlight' : ''} ${item === value ? 'font-semibold' : ''}`}
+              data-index={index}
               key={item || '__empty__'}
               onMouseDown={(e) => {
                 e.preventDefault()
@@ -251,8 +279,8 @@ export const Typeahead = ({
               onMouseEnter={() => setHighlightIndex(index)}
             >
               {item ? displayValue(item) : emptyLabel}
-            </li>
-          ))}
+            </li>,
+          ])}
         </ul>
       )}
     </div>
