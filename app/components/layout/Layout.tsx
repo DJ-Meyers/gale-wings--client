@@ -1,3 +1,4 @@
+import { useIsAdmin } from '~/auth/admin'
 import { AccountButton } from '~/components/ui/AccountButton'
 import { MobileNav } from '~/components/ui/MobileNav'
 import { PokemonNavLink } from '~/components/ui/PokemonNavLink'
@@ -17,31 +18,37 @@ interface Properties {
   children: React.ReactNode
 }
 
-export const Layout = ({ children }: Properties) => (
-  <div className="flex min-h-screen flex-col">
-    <header>
-      <div
-        className={`${CONTAINER} flex items-center justify-between gap-4 py-3`}
-      >
-        <SiteTitle />
-        <div className="flex items-center gap-6">
-          <nav className="hidden items-center gap-4 md:flex">
-            <TeamsNavLink />
-            <PokemonNavLink />
-          </nav>
-          <div className="hidden items-center gap-3 md:flex">
-            <ThemeToggle />
-            <AccountButton />
+export const Layout = ({ children }: Properties) => {
+  const isAdmin = useIsAdmin()
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <header>
+        <div
+          className={`${CONTAINER} flex items-center justify-between gap-4 py-3`}
+        >
+          <SiteTitle />
+          <div className="flex items-center gap-6">
+            {isAdmin && (
+              <nav className="hidden items-center gap-4 md:flex">
+                <TeamsNavLink />
+                <PokemonNavLink />
+              </nav>
+            )}
+            <div className="hidden items-center gap-3 md:flex">
+              <ThemeToggle />
+              <AccountButton />
+            </div>
+            <MobileNav />
           </div>
-          <MobileNav />
         </div>
-      </div>
-    </header>
+      </header>
 
-    <main className={`${CONTAINER} flex-1 py-4`}>{children}</main>
+      <main className={`${CONTAINER} flex-1 py-4`}>{children}</main>
 
-    <footer className="mt-auto">
-      <div className={`${CONTAINER} py-6`} />
-    </footer>
-  </div>
-)
+      <footer className="mt-auto">
+        <div className={`${CONTAINER} py-6`} />
+      </footer>
+    </div>
+  )
+}

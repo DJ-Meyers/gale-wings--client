@@ -2,6 +2,7 @@ import { Show, useUser } from '@clerk/react'
 import { Link } from '@tanstack/react-router'
 import { useEffect, useRef, useState } from 'react'
 
+import { useIsAdmin } from '~/auth/admin'
 import { UserIcon } from '~/components/icons'
 import lunatoneIcon from '~/assets/lunatone.png'
 import pikachuIcon from '~/assets/pikachu.png'
@@ -23,6 +24,7 @@ export const MobileNav = () => {
   const [open, setOpen] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const { user } = useUser()
+  const isAdmin = useIsAdmin()
   const { mode, toggleMode } = useTheme()
   const isDark = mode === 'dark'
 
@@ -89,23 +91,27 @@ export const MobileNav = () => {
             </Link>
           </Show>
 
-          <Link className={rowClass} to="/teams">
-            <span className={iconSlot}>
-              <PokeballPartyIcon aria-hidden="true" className="h-5 w-5" />
-            </span>
-            Teams
-          </Link>
-          <Link className={rowClass} to="/pokemon">
-            <span className={iconSlot}>
-              <img
-                alt=""
-                aria-hidden="true"
-                className="h-5 w-5 object-contain"
-                src={pikachuIcon}
-              />
-            </span>
-            Pokémon
-          </Link>
+          {isAdmin && (
+            <>
+              <Link className={rowClass} to="/teams">
+                <span className={iconSlot}>
+                  <PokeballPartyIcon aria-hidden="true" className="h-5 w-5" />
+                </span>
+                Teams
+              </Link>
+              <Link className={rowClass} to="/pokemon">
+                <span className={iconSlot}>
+                  <img
+                    alt=""
+                    aria-hidden="true"
+                    className="h-5 w-5 object-contain"
+                    src={pikachuIcon}
+                  />
+                </span>
+                Pokémon
+              </Link>
+            </>
+          )}
 
           <button
             className={`${rowClass} cursor-pointer`}
