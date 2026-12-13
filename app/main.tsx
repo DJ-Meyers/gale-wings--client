@@ -28,8 +28,9 @@ const App = () => {
     }
   }, [auth.isLoaded, auth.isSignedIn])
 
-  if (!auth.isLoaded) return null
-
+  // Render at once, also while Clerk loads. The sandbox does not need auth,
+  // so it must not wait for clerk-js. The `_authenticated` layout waits for
+  // Clerk on its own, and this effect re-runs the route guards when it loads.
   return <RouterProvider router={router} context={{ auth }} />
 }
 
