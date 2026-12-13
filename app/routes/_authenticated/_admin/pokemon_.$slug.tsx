@@ -155,6 +155,6 @@ const PokemonEditorView = ({ slug, serverPokemon }: PokemonEditorViewProps) => {
   )
 }
 
-export const Route = createFileRoute('/_authenticated/pokemon_/$slug')({
+export const Route = createFileRoute('/_authenticated/_admin/pokemon_/$slug')({
   component: PokemonEditorPage,
 })

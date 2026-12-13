@@ -105,7 +105,7 @@ const TeamPokemonEditorForm = ({
   )
 }
 
-export const Route = createFileRoute('/_authenticated/teams_/$slug/$pokemonSlug')(
+export const Route = createFileRoute('/_authenticated/_admin/teams_/$slug/$pokemonSlug')(
   {
     component: TeamPokemonEditorPage,
   },

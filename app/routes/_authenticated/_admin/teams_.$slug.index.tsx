@@ -16,6 +16,6 @@ const TeamRosterView = () => {
   )
 }
 
-export const Route = createFileRoute('/_authenticated/teams_/$slug/')({
+export const Route = createFileRoute('/_authenticated/_admin/teams_/$slug/')({
   component: TeamRosterView,
 })

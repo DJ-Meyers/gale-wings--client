@@ -69,6 +69,6 @@ const NewPokemonPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authenticated/pokemon/new')({
+export const Route = createFileRoute('/_authenticated/_admin/pokemon/new')({
   component: NewPokemonPage,
 })

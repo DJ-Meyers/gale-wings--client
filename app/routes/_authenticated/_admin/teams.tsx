@@ -157,6 +157,6 @@ const TeamsPage = () => {
   )
 }
 
-export const Route = createFileRoute('/_authenticated/teams')({
+export const Route = createFileRoute('/_authenticated/_admin/teams')({
   component: TeamsPage,
 })
