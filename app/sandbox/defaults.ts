@@ -6,26 +6,25 @@ import type { CalcParameters, ChampionsPokemon, FieldConditions } from '~/types'
 // The default sandbox state mirrors what the parser returns for
 // DEFAULT_SANDBOX_INPUT, so the page shows the same calc before the first
 // parse lands (or with the API down) as after it.
-export const DEFAULT_SANDBOX_INPUT = 'Max Atk Sneasler Dire Claw vs 0/0 ZardY'
+export const DEFAULT_SANDBOX_INPUT = '+2 10+ Dozo EQ vs 32 HP KG grassy terrain'
 
 // The calc the Quick Calc demo types over DEFAULT_SANDBOX_INPUT.
-export const DEMO_CALC = '+2 10+ Dozo EQ vs 32 HP KG grassy terrain'
+export const DEMO_CALC = '32 Atk Jolly Beak Talon DWB vs 2/0 Whims'
 
 export const defaultSandboxAttacker: ChampionsPokemon = {
-  species: 'Sneasler',
+  species: 'Dondozo',
   nature: 'Adamant',
-  ability: 'Unburden',
-  statPoints: { hp: 0, atk: 32, def: 0, spa: 0, spd: 0, spe: 0 },
-  moves: ['Dire Claw'],
+  ability: 'Unaware',
+  statPoints: { hp: 0, atk: 10, def: 0, spa: 0, spd: 0, spe: 0 },
+  moves: ['Earthquake'],
 }
 
 export const defaultSandboxDefender: ChampionsPokemon = {
-  species: 'Charizard-Mega-Y',
-  nature: 'Modest',
-  ability: 'Drought',
-  item: 'Charizardite Y',
-  statPoints: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
-  moves: ['Heat Wave'],
+  species: 'Kingambit',
+  nature: 'Adamant',
+  ability: 'Defiant',
+  statPoints: { hp: 32, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+  moves: ['Sucker Punch'],
 }
 
 const cloneCalcParameters = (): CalcParameters => ({
@@ -37,7 +36,7 @@ const cloneCalcParameters = (): CalcParameters => ({
 // except species-tied fields (ability, item, moves, statPoints) are cleared
 // when the parsed species differs from the fallback — mirroring the manual
 // species-change reset in SandboxPokemonPanel so a Charizardite Y from the
-// previous attacker doesn't follow Sneasler into the slot. Nature is not
+// previous attacker doesn't follow a new species into the slot. Nature is not
 // species-tied and is allowed to carry over.
 // Parser may return wider types (ParseableAbility ⊃ ChampionsAbility, alias
 // species not in the regulation pool); per Q10 loose-validation philosophy we
@@ -115,9 +114,11 @@ export const makeDefaultSandboxState = () => ({
   input: DEFAULT_SANDBOX_INPUT,
   attacker: { ...defaultSandboxAttacker },
   defender: { ...defaultSandboxDefender },
+  // The `+2` in DEFAULT_SANDBOX_INPUT.
   attackerCalcParameters: {
     ...cloneCalcParameters(),
     move: defaultSandboxAttacker.moves[0] as CalcParameters['move'],
+    boosts: { ...defaultCalcParameters.boosts, atk: 2 },
   },
   defenderCalcParameters: {
     ...cloneCalcParameters(),
@@ -125,10 +126,10 @@ export const makeDefaultSandboxState = () => ({
   },
   attackerConditions: {},
   defenderConditions: {},
-  // Charizard-Mega-Y's Drought: the parser sets Sun for the default input.
+  // The `grassy terrain` in DEFAULT_SANDBOX_INPUT.
   fieldConditions: {
     ...defaultFieldConditions,
-    weather: 'Sun',
+    terrain: 'Grassy',
   } satisfies FieldConditions,
   isSingleTarget: false,
   koTier: null,

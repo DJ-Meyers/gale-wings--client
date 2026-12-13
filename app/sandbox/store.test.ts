@@ -156,7 +156,7 @@ describe('useSandboxStore', () => {
     expect(before.item).toBe('Charizardite Y')
     get().applyParseResult(
       makeParseResult({
-        // Must differ from the default attacker (Sneasler) to count as a change.
+        // Must differ from the default attacker (Dondozo) to count as a change.
         attacker: { pokemon: { species: 'Kingambit' }, errors: [] },
       }),
     )
@@ -271,7 +271,7 @@ describe('useSandboxStore', () => {
     get().setAttackerParams({ move: 'Wave Crash', isCrit: true })
     expect(get().attackerCalcParameters.move).toBe('Wave Crash')
     expect(get().attackerCalcParameters.isCrit).toBe(true)
-    expect(get().defenderCalcParameters.move).toBe('Heat Wave')
+    expect(get().defenderCalcParameters.move).toBe('Sucker Punch')
 
     get().setDefenderParams({ teraType: 'Fairy' })
     expect(get().defenderCalcParameters.teraType).toBe('Fairy')
@@ -279,13 +279,14 @@ describe('useSandboxStore', () => {
   })
 
   it('setAttackerBoost and setDefenderBoost set per-side stat boosts independently', () => {
-    get().setAttackerBoost('atk', 2)
-    expect(get().attackerCalcParameters.boosts.atk).toBe(2)
+    // The default attacker is already at +2 Atk, so set a different value.
+    get().setAttackerBoost('atk', 4)
+    expect(get().attackerCalcParameters.boosts.atk).toBe(4)
     expect(get().defenderCalcParameters.boosts.atk).toBe(0)
 
     get().setDefenderBoost('spe', -1)
     expect(get().defenderCalcParameters.boosts.spe).toBe(-1)
-    expect(get().attackerCalcParameters.boosts.atk).toBe(2)
+    expect(get().attackerCalcParameters.boosts.atk).toBe(4)
   })
 
   it('setFieldConditions wholesale replaces, setWeather/setTerrain patch a slot', () => {
