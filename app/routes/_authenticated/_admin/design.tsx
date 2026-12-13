@@ -668,6 +668,6 @@ const DesignPage = () => {
   )
 }
 
-export const Route = createFileRoute('/design')({
+export const Route = createFileRoute('/_authenticated/_admin/design')({
   component: DesignPage,
 })
