@@ -6,7 +6,7 @@ import type { CalcParameters, ChampionsPokemon, FieldConditions } from '~/types'
 // The default sandbox state mirrors what the parser returns for
 // DEFAULT_SANDBOX_INPUT, so the page shows the same calc before the first
 // parse lands (or with the API down) as after it.
-export const DEFAULT_SANDBOX_INPUT = '+2 10+ Dozo EQ vs 32 HP KG grassy terrain'
+export const DEFAULT_SANDBOX_INPUT = '+2 10+ Dozo EQ vs 32 HP KG gtrn'
 
 // The calc the Quick Calc demo types over DEFAULT_SANDBOX_INPUT.
 export const DEMO_CALC = '32 Atk Jolly Beak Talon DWB vs 2/0 Whims'
@@ -126,7 +126,7 @@ export const makeDefaultSandboxState = () => ({
   },
   attackerConditions: {},
   defenderConditions: {},
-  // The `grassy terrain` in DEFAULT_SANDBOX_INPUT.
+  // The `gtrn` in DEFAULT_SANDBOX_INPUT.
   fieldConditions: {
     ...defaultFieldConditions,
     terrain: 'Grassy',
