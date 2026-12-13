@@ -1,6 +1,6 @@
 import { Outlet, createFileRoute, redirect } from '@tanstack/react-router'
 
-import { isAdmin } from '~/auth/admin'
+import { isAdmin, isDevBypassAuth } from '~/auth/admin'
 
 const AdminLayout = () => <Outlet />
 
@@ -9,6 +9,9 @@ const AdminLayout = () => <Outlet />
 // first. The API enforces the same rule with `adminProcedure`.
 export const Route = createFileRoute('/_authenticated/_admin')({
   beforeLoad: ({ context }) => {
+    // Before Clerk loads, the claims are empty. The router runs this guard
+    // again when Clerk loads (see main.tsx).
+    if (!context.auth.isLoaded && !isDevBypassAuth()) return
     if (!isAdmin(context.auth)) {
       throw redirect({ to: '/' })
     }
