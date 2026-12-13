@@ -156,7 +156,7 @@ describe('useSandboxStore', () => {
     expect(before.item).toBe('Charizardite Y')
     get().applyParseResult(
       makeParseResult({
-        // Must differ from the default attacker (Sneasler) to count as a change.
+        // Must differ from the default attacker (Talonflame) to count as a change.
         attacker: { pokemon: { species: 'Kingambit' }, errors: [] },
       }),
     )
@@ -271,7 +271,7 @@ describe('useSandboxStore', () => {
     get().setAttackerParams({ move: 'Wave Crash', isCrit: true })
     expect(get().attackerCalcParameters.move).toBe('Wave Crash')
     expect(get().attackerCalcParameters.isCrit).toBe(true)
-    expect(get().defenderCalcParameters.move).toBe('Heat Wave')
+    expect(get().defenderCalcParameters.move).toBe('Moonblast')
 
     get().setDefenderParams({ teraType: 'Fairy' })
     expect(get().defenderCalcParameters.teraType).toBe('Fairy')
