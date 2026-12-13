@@ -6,25 +6,26 @@ import type { CalcParameters, ChampionsPokemon, FieldConditions } from '~/types'
 // The default sandbox state mirrors what the parser returns for
 // DEFAULT_SANDBOX_INPUT, so the page shows the same calc before the first
 // parse lands (or with the API down) as after it.
-export const DEFAULT_SANDBOX_INPUT = '+2 10+ Dozo EQ vs 32 HP KG gtrn'
+export const DEFAULT_SANDBOX_INPUT = '32 Atk Jolly Beak Talon DWB vs 2/0 Whims'
 
 // The calc the Quick Calc demo types over DEFAULT_SANDBOX_INPUT.
-export const DEMO_CALC = '32 Atk Jolly Beak Talon DWB vs 2/0 Whims'
+export const DEMO_CALC = '+2 10+ Dozo EQ vs 32 HP KG gtrn'
 
 export const defaultSandboxAttacker: ChampionsPokemon = {
-  species: 'Dondozo',
-  nature: 'Adamant',
-  ability: 'Unaware',
-  statPoints: { hp: 0, atk: 10, def: 0, spa: 0, spd: 0, spe: 0 },
-  moves: ['Earthquake'],
+  species: 'Talonflame',
+  nature: 'Jolly',
+  ability: 'Gale Wings',
+  item: 'Sharp Beak',
+  statPoints: { hp: 0, atk: 32, def: 0, spa: 0, spd: 0, spe: 0 },
+  moves: ['Dual Wingbeat'],
 }
 
 export const defaultSandboxDefender: ChampionsPokemon = {
-  species: 'Kingambit',
-  nature: 'Adamant',
-  ability: 'Defiant',
-  statPoints: { hp: 32, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
-  moves: ['Sucker Punch'],
+  species: 'Whimsicott',
+  nature: 'Timid',
+  ability: 'Prankster',
+  statPoints: { hp: 2, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 },
+  moves: ['Moonblast'],
 }
 
 const cloneCalcParameters = (): CalcParameters => ({
@@ -114,11 +115,9 @@ export const makeDefaultSandboxState = () => ({
   input: DEFAULT_SANDBOX_INPUT,
   attacker: { ...defaultSandboxAttacker },
   defender: { ...defaultSandboxDefender },
-  // The `+2` in DEFAULT_SANDBOX_INPUT.
   attackerCalcParameters: {
     ...cloneCalcParameters(),
     move: defaultSandboxAttacker.moves[0] as CalcParameters['move'],
-    boosts: { ...defaultCalcParameters.boosts, atk: 2 },
   },
   defenderCalcParameters: {
     ...cloneCalcParameters(),
@@ -126,11 +125,7 @@ export const makeDefaultSandboxState = () => ({
   },
   attackerConditions: {},
   defenderConditions: {},
-  // The `gtrn` in DEFAULT_SANDBOX_INPUT.
-  fieldConditions: {
-    ...defaultFieldConditions,
-    terrain: 'Grassy',
-  } satisfies FieldConditions,
+  fieldConditions: { ...defaultFieldConditions } satisfies FieldConditions,
   isSingleTarget: false,
   koTier: null,
 })

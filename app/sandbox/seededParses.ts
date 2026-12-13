@@ -17,6 +17,31 @@ import { DEFAULT_SANDBOX_INPUT, DEMO_CALC } from './defaults'
 export const DEFAULT_SANDBOX_PARSE = {
   attacker: {
     pokemon: {
+      statPoints: { atk: 32 },
+      nature: 'Jolly',
+      item: 'Sharp Beak',
+      species: 'Talonflame',
+      move: 'Dual Wingbeat',
+      ability: 'Gale Wings',
+    },
+    errors: [],
+  },
+  defender: {
+    pokemon: {
+      statPoints: { hp: 2, def: 0 },
+      species: 'Whimsicott',
+      move: 'Moonblast',
+      nature: 'Timid',
+      ability: 'Prankster',
+    },
+    errors: [],
+  },
+  fieldConditions: {},
+} satisfies VsParseResult
+
+export const DEMO_CALC_PARSE = {
+  attacker: {
+    pokemon: {
       species: 'Dondozo',
       move: 'Earthquake',
       statPoints: { atk: 10 },
@@ -38,31 +63,6 @@ export const DEFAULT_SANDBOX_PARSE = {
     errors: [],
   },
   fieldConditions: { terrain: 'Grassy' },
-} satisfies VsParseResult
-
-export const DEMO_CALC_PARSE = {
-  attacker: {
-    pokemon: {
-      statPoints: { atk: 32 },
-      nature: 'Jolly',
-      item: 'Sharp Beak',
-      species: 'Talonflame',
-      move: 'Dual Wingbeat',
-      ability: 'Gale Wings',
-    },
-    errors: [],
-  },
-  defender: {
-    pokemon: {
-      statPoints: { hp: 2, def: 0 },
-      species: 'Whimsicott',
-      move: 'Moonblast',
-      nature: 'Timid',
-      ability: 'Prankster',
-    },
-    errors: [],
-  },
-  fieldConditions: {},
 } satisfies VsParseResult
 
 export const seedSandboxParses = () => {
