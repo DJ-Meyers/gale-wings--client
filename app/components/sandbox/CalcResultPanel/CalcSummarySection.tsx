@@ -22,7 +22,7 @@ import {
 } from '~/calc/render-calc-image'
 import { shareImage } from '~/calc/share-image'
 import { CheckIcon, CopyIcon, ShareIcon } from '~/components/icons'
-import { IconChip } from '~/components/icons/IconChip'
+import { ACTION_CHIP_HOVER_CLASS, IconChip } from '~/components/icons/IconChip'
 import { useTimedFlag } from '~/hooks/useTimedFlag'
 import { useSandboxStore } from '~/sandbox/store'
 
@@ -190,13 +190,13 @@ export const CalcSummarySection = () => {
       <div className="absolute top-0 right-0 flex gap-1">
         <button
           aria-label={justShared ? 'Calc image shared' : 'Share calc image'}
-          className="cursor-pointer border-none bg-transparent p-0 leading-none"
+          className="group cursor-pointer border-none bg-transparent p-0 leading-none"
           title={justShared ? 'Shared' : 'Share calc image'}
           type="button"
           onClick={shareCalc}
         >
           <IconChip
-            className={`text-white ${justShared ? 'done-pop' : ''}`}
+            className={`text-white ${ACTION_CHIP_HOVER_CLASS} ${justShared ? 'done-pop' : ''}`}
             color={
               justShared ? 'var(--color-green)' : 'var(--color-action-chip)'
             }
@@ -210,13 +210,13 @@ export const CalcSummarySection = () => {
         </button>
         <button
           aria-label={justCopied ? 'Calc copied' : 'Copy calc'}
-          className="cursor-pointer border-none bg-transparent p-0 leading-none"
+          className="group cursor-pointer border-none bg-transparent p-0 leading-none"
           title={justCopied ? 'Copied' : 'Copy calc'}
           type="button"
           onClick={copyCalc}
         >
           <IconChip
-            className={`text-white ${justCopied ? 'done-pop' : ''}`}
+            className={`text-white ${ACTION_CHIP_HOVER_CLASS} ${justCopied ? 'done-pop' : ''}`}
             color={
               justCopied ? 'var(--color-green)' : 'var(--color-action-chip)'
             }

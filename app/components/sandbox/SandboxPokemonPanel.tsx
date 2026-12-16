@@ -97,7 +97,7 @@ export const SandboxPokemonPanel = ({ side }: { side: Side }) => {
           title="Swap attacker and defender"
           aria-label="Swap attacker and defender"
           onClick={swapAttackerDefender}
-          className="text-text-muted hover:text-text ml-auto cursor-pointer border-none bg-transparent p-0 leading-none transition-colors"
+          className="group ml-auto cursor-pointer border-none bg-transparent p-0 leading-none"
         >
           <SwapIcon />
         </button>

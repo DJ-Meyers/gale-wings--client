@@ -1,7 +1,15 @@
+import { ACTION_CHIP_HOVER_CLASS } from './IconChip'
+
+// The action-chip gray, the same as the calc panel's share and copy buttons.
+// Put it in a `group` button for the hover state.
 export const SwapIcon = () => (
   <span
-    className="mx-[0.1em] inline-flex items-center justify-center rounded-sm align-[-0.15em] text-white"
-    style={{ backgroundColor: '#3B82F6', width: '1.25em', height: '1.25em' }}
+    className={`mx-[0.1em] inline-flex items-center justify-center rounded-sm align-[-0.15em] text-white ${ACTION_CHIP_HOVER_CLASS}`}
+    style={{
+      backgroundColor: 'var(--color-action-chip)',
+      width: '1.25em',
+      height: '1.25em',
+    }}
     title="Swap"
   >
     <svg
