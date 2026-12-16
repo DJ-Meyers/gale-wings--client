@@ -4,7 +4,7 @@ import {
   useBlocker,
   useNavigate,
 } from '@tanstack/react-router'
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 
 import {
   PokemonEditorForm,
@@ -65,6 +65,12 @@ const PokemonEditorView = ({ slug, serverPokemon }: PokemonEditorViewProps) => {
   const { updatePokemon, isUpdatePokemonPending, updatePokemonError } =
     useUpdatePokemon()
   const { suppressed } = useSuppressUnsavedWarning()
+  // True while our own navigation to the new slug after a rename is in
+  // flight, so the unsaved-changes blocker doesn't fire on it. After a save
+  // the form stays dirty until the refetched baseline resets it, so without
+  // this the rename redirect is blocked and the page strands on the old
+  // slug's "not found".
+  const navigatingRef = useRef(false)
 
   const baseline = useMemo(() => toFormValues(serverPokemon), [serverPokemon])
 
@@ -87,10 +93,13 @@ const PokemonEditorView = ({ slug, serverPokemon }: PokemonEditorViewProps) => {
         {
           onSuccess: (updated) => {
             if (updated && updated.slug !== slug) {
-              navigate({
+              navigatingRef.current = true
+              void navigate({
                 to: '/pokemon/$slug',
                 params: { slug: updated.slug },
                 replace: true,
+              }).finally(() => {
+                navigatingRef.current = false
               })
             }
           },
@@ -106,7 +115,8 @@ const PokemonEditorView = ({ slug, serverPokemon }: PokemonEditorViewProps) => {
   }, [baseline, form])
 
   // useBlocker + beforeunload guard on isDirty (warn about any unsaved change);
-  // the Save button gates on canSubmit (dirty AND passes schema validation).
+  // the Save button gates on isDirty AND canSubmit (passes schema validation;
+  // canSubmit alone is true on a pristine form).
   const isDirty = useStore(form.store, (s) => s.isDirty)
   const canSubmit = useStore(form.store, (s) => s.canSubmit)
 
@@ -120,7 +130,7 @@ const PokemonEditorView = ({ slug, serverPokemon }: PokemonEditorViewProps) => {
   }, [isDirty])
 
   const { proceed, reset, status } = useBlocker({
-    shouldBlockFn: () => isDirty && !suppressed,
+    shouldBlockFn: () => isDirty && !suppressed && !navigatingRef.current,
     withResolver: true,
   })
   const showUnsaved = status === 'blocked'
@@ -138,7 +148,7 @@ const PokemonEditorView = ({ slug, serverPokemon }: PokemonEditorViewProps) => {
             displayName={name || species}
             error={updatePokemonError?.message}
             isSaving={isUpdatePokemonPending}
-            saveDisabled={!canSubmit || isUpdatePokemonPending}
+            saveDisabled={!isDirty || !canSubmit || isUpdatePokemonPending}
             slug={slug}
             species={species}
             onSave={() => form.handleSubmit()}
