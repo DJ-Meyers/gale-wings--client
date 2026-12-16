@@ -47,6 +47,9 @@ interface Properties {
   className?: string
   disabled?: boolean
   compact?: boolean
+  // Keep the label for screen readers only, for a field that sits inline
+  // with its own button (the "new Pokémon" species + Create pair).
+  hideLabel?: boolean
 }
 
 export const Typeahead = ({
@@ -63,6 +66,7 @@ export const Typeahead = ({
   className,
   disabled = false,
   compact = false,
+  hideLabel = false,
 }: Properties) => {
   const displayValue = useCallback(
     (v: string) => (getLabel ? getLabel(v) : v),
@@ -217,7 +221,13 @@ export const Typeahead = ({
       className={`relative ${compact ? 'mb-1' : 'mb-3'} ${className ?? ''}`}
       ref={containerReference}
     >
-      <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
+      {hideLabel ? (
+        <label className="sr-only" htmlFor={inputId}>
+          {label}
+        </label>
+      ) : (
+        <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
+      )}
       <div className="relative">
         <input
           autoComplete="off"

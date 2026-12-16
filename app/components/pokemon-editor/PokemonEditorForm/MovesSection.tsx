@@ -16,14 +16,15 @@ export const MovesSection = ({ form }: MovesSectionProps) => {
   const { learnableMoves } = useLearnableMoves(species)
 
   return (
-    <section>
+    <section className="px-4 pt-3 pb-4">
       <SectionHeading>Moves</SectionHeading>
       <form.Field name="pokemon.moves">
         {(field) => (
-          <div className="flex flex-col gap-1">
+          <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2">
             {[0, 1, 2, 3].map((slot) => (
               <MoveSelectField
                 key={slot}
+                compact
                 label={`Move ${slot + 1}`}
                 options={learnableMoves ?? []}
                 value={field.state.value[slot] ?? ''}

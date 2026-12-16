@@ -4,7 +4,7 @@ import {
   useBlocker,
   useNavigate,
 } from '@tanstack/react-router'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 import {
   PokemonEditorForm,
@@ -12,9 +12,16 @@ import {
   type PokemonEditorFormValues,
 } from '~/components/pokemon-editor/PokemonEditorForm'
 import { PokemonEditorHeader } from '~/components/pokemon-editor/PokemonEditorHeader'
+import { ConfirmDialog } from '~/components/ui/ConfirmDialog'
 import { UnsavedChangesDialog } from '~/components/ui/UnsavedChangesDialog'
-import { useGetPokemonBySlug, useUpdatePokemon } from '~/hooks/api/pokemon'
+import {
+  useDeletePokemon,
+  useGetPokemonBySlug,
+  useUpdatePokemon,
+} from '~/hooks/api/pokemon'
+import { useDelayedFlag } from '~/hooks/useDelayedFlag'
 import { useSuppressUnsavedWarning } from '~/hooks/useSuppressUnsavedWarning'
+import { useTimedFlag } from '~/hooks/useTimedFlag'
 
 type LoadedPokemon = NonNullable<
   ReturnType<typeof useGetPokemonBySlug>['pokemon']
@@ -64,13 +71,18 @@ const PokemonEditorView = ({ slug, serverPokemon }: PokemonEditorViewProps) => {
   const navigate = useNavigate()
   const { updatePokemon, isUpdatePokemonPending, updatePokemonError } =
     useUpdatePokemon()
+  const { deletePokemon, isDeletePokemonPending } = useDeletePokemon()
   const { suppressed } = useSuppressUnsavedWarning()
-  // True while our own navigation to the new slug after a rename is in
-  // flight, so the unsaved-changes blocker doesn't fire on it. After a save
-  // the form stays dirty until the refetched baseline resets it, so without
-  // this the rename redirect is blocked and the page strands on the old
-  // slug's "not found".
+  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false)
+  // True while our own navigation is in flight (to the new slug after a
+  // rename, or back to the list after a delete), so the unsaved-changes
+  // blocker doesn't fire on it. After a save the form stays dirty until the
+  // refetched baseline resets it, so without this the rename redirect is
+  // blocked and the page strands on the old slug's "not found".
   const navigatingRef = useRef(false)
+
+  const showSaving = useDelayedFlag(isUpdatePokemonPending, 200)
+  const [justSaved, markSaved] = useTimedFlag(1600)
 
   const baseline = useMemo(() => toFormValues(serverPokemon), [serverPokemon])
 
@@ -92,6 +104,7 @@ const PokemonEditorView = ({ slug, serverPokemon }: PokemonEditorViewProps) => {
         },
         {
           onSuccess: (updated) => {
+            markSaved()
             if (updated && updated.slug !== slug) {
               navigatingRef.current = true
               void navigate({
@@ -134,6 +147,23 @@ const PokemonEditorView = ({ slug, serverPokemon }: PokemonEditorViewProps) => {
     withResolver: true,
   })
   const showUnsaved = status === 'blocked'
+  const showDone = justSaved && !isDirty
+
+  const handleConfirmDelete = () => {
+    navigatingRef.current = true
+    deletePokemon(
+      { id: serverPokemon.id },
+      {
+        onSuccess: () => {
+          setIsConfirmingDelete(false)
+          void navigate({ to: '/pokemon' })
+        },
+        onError: () => {
+          navigatingRef.current = false
+        },
+      },
+    )
+  }
 
   return (
     <div>
@@ -145,17 +175,30 @@ const PokemonEditorView = ({ slug, serverPokemon }: PokemonEditorViewProps) => {
       >
         {({ name, species }) => (
           <PokemonEditorHeader
-            displayName={name || species}
             error={updatePokemonError?.message}
-            isSaving={isUpdatePokemonPending}
+            name={name}
             saveDisabled={!isDirty || !canSubmit || isUpdatePokemonPending}
-            slug={slug}
+            showDone={showDone}
+            showSaving={showSaving}
             species={species}
+            onDelete={() => setIsConfirmingDelete(true)}
             onSave={() => form.handleSubmit()}
           />
         )}
       </form.Subscribe>
-      <PokemonEditorForm form={form} />
+      {/* The header spans the page; the panel keeps a readable width. */}
+      <div className="max-w-2xl">
+        <PokemonEditorForm form={form} />
+      </div>
+      <ConfirmDialog
+        destructive
+        confirmLabel={isDeletePokemonPending ? 'Deleting…' : 'Delete Pokémon'}
+        description={`Delete "${serverPokemon.name || serverPokemon.species}"? Its saved calcs will be deleted too.`}
+        open={isConfirmingDelete}
+        title="Delete Pokémon"
+        onCancel={() => setIsConfirmingDelete(false)}
+        onConfirm={handleConfirmDelete}
+      />
       <UnsavedChangesDialog
         open={showUnsaved}
         onDiscard={() => proceed?.()}

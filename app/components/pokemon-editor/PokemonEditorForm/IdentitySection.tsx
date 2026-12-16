@@ -9,8 +9,8 @@ interface IdentitySectionProps {
 }
 
 export const IdentitySection = ({ form }: IdentitySectionProps) => (
-  <section>
-    <SectionHeading>Identity</SectionHeading>
+  <section className="px-4 pt-3 pb-4">
+    <SectionHeading>Details</SectionHeading>
     <form.Field name="name">
       {(field) => (
         <TextField
