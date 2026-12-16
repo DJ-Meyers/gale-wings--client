@@ -208,12 +208,12 @@ const TeamDetailChrome = ({ slug, team }: TeamDetailChromeProps) => {
           <div className="flex shrink-0 gap-2">
             <Button
               aria-label={showDone ? 'Saved' : 'Save'}
-              className={`!bg-green hover:!bg-pale-green !text-white ${showDone ? 'done-pop !opacity-100' : ''}`}
+              className={showDone ? 'done-pop !opacity-100' : ''}
               disabled={!canSave}
               icon={showDone ? CheckIcon : SaveIcon}
               title={showSaving ? 'Saving…' : showDone ? 'Done' : 'Save'}
               type="submit"
-              variant="tertiary"
+              variant="primary"
             >
               <span className="hidden md:inline">
                 {showSaving ? 'Saving…' : showDone ? 'Done' : 'Save'}
@@ -221,11 +221,10 @@ const TeamDetailChrome = ({ slug, team }: TeamDetailChromeProps) => {
             </Button>
             <Button
               aria-label="Delete team"
-              className="!bg-red hover:!bg-red/80 !text-white"
               icon={TrashIcon}
               title="Delete Team"
               type="button"
-              variant="tertiary"
+              variant="danger"
               onClick={() => setIsConfirmingDelete(true)}
             >
               <span className="hidden md:inline">Delete Team</span>

@@ -12,7 +12,7 @@ import {
   XIcon,
 } from '~/components/icons'
 import { StatDisplay } from '~/components/pokemon/StatDisplay'
-import { Button } from '~/components/ui/Button'
+import { Button, buttonVariantClasses } from '~/components/ui/Button'
 import type { EntryFieldChanges } from '~/context/TeamDraftContext'
 import { typeColor, type PokemonType } from '@dj-meyers/gale-wings/constants'
 import { gen } from '@dj-meyers/gale-wings/calc'
@@ -133,18 +133,17 @@ export const TeamPokemonCard = ({
           {onSaveToLibrary && (
             <Button
               aria-label="Save to library"
-              className="!bg-green hover:!bg-pale-green !text-white"
               disabled={isBusy}
               icon={AddToLibraryIcon}
               size="sm"
               title="Save to library"
-              variant="tertiary"
+              variant="primary"
               onClick={onSaveToLibrary}
             />
           )}
           <Link
             aria-label="Edit"
-            className="bg-blue hover:bg-pale-blue inline-flex cursor-pointer items-center justify-center rounded p-1.5 text-white"
+            className={`${buttonVariantClasses.primary} inline-flex cursor-pointer items-center justify-center rounded p-1.5`}
             params={{ slug: teamSlug, pokemonSlug: pokemon.slug }}
             title="Edit"
             to="/teams/$slug/$pokemonSlug"
@@ -153,12 +152,11 @@ export const TeamPokemonCard = ({
           </Link>
           <Button
             aria-label="Remove from team"
-            className="!bg-red hover:!bg-red/80 !text-white"
             disabled={isBusy}
             icon={XIcon}
             size="sm"
             title="Remove from team"
-            variant="tertiary"
+            variant="danger"
             onClick={onRemove}
           />
         </div>
