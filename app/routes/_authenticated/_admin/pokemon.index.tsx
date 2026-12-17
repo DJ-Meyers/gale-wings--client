@@ -1,6 +1,7 @@
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
 import { useState, type FormEvent } from 'react'
 
+import { PlusIcon } from '~/components/icons'
 import { PokemonWithItemIcon } from '~/components/icons/PokemonWithItemIcon'
 import { useCreatePokemon, useListLibrary } from '~/hooks/api/pokemon'
 import { useDebouncedValue } from '~/hooks/useDebouncedValue'
@@ -61,6 +62,7 @@ const PokemonLibraryPage = () => {
           </div>
           <Button
             disabled={isCreatePokemonPending || !newSpecies}
+            icon={PlusIcon}
             type="submit"
           >
             Create
