@@ -121,13 +121,15 @@
   /* Label on a solid primary fill (bg-primary): dark on the light-gray
      primary; light mode flips both. */
   --color-on-primary: #121212;
+
+  /* Obvia Mono (fontsource, imported in __root.tsx) is the only font. The
+     font-mono utility reads this token; body sets it below. */
+  --font-mono: 'Obvia Mono Variable', ui-monospace, monospace;
 }
 
 body {
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
+  /* Form controls inherit it (Tailwind preflight). */
+  font-family: var(--font-mono);
   line-height: 1.5;
   color: var(--color-text);
   background-color: var(--color-bg);
