@@ -1,7 +1,7 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { useMemo, useState, type FormEvent } from 'react'
 
-import { PokemonWithItemIcon } from '~/components/icons'
+import { PlusIcon, PokemonWithItemIcon } from '~/components/icons'
 import { TextField } from '~/components/fields/TextField'
 import { Button } from '~/components/ui/Button'
 import {
@@ -129,6 +129,7 @@ const TeamsPage = () => {
               newName.trim().length === 0 ||
               newName.trim().length > MAX_TEAM_NAME
             }
+            icon={PlusIcon}
             type="submit"
           >
             Create
