@@ -84,6 +84,8 @@ npx vitest run
 
 The API repo's dev server must be running for authenticated routes; the sandbox at `/` works without it. Health probe: `curl -s http://localhost:8787/api/health`.
 
+**Colors.** The app is monochrome: the brand roles (primary, accent, the attacker/defender accents, the primary button tint) are grays. Red is only for delete and errors. Game-data colors (types, stats, KO tiers, weather/terrain icons) keep their hues, because they carry meaning. Use the tokens in `app/index.css`, not hex values, so that light and dark mode both work.
+
 **Before any PR with visible UI changes:** start dev server, exercise the feature in a browser, list the scenarios to spot-check, and don't mark done until the user confirms. `tsc` + `vitest` verify code correctness, not feature correctness.
 
 ## Pointers for fresh agents

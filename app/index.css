@@ -5,28 +5,32 @@
 @custom-variant light (&:where([data-mode='light'] *));
 
 @theme {
-  /* Galewings redesign palette */
+  /* Galewings palette: monochrome. The brand roles (primary, accent, the
+     attacker/defender accents, the primary button tint) are shades of gray.
+     Red stays for delete and errors only. Game-data colors (types, stats, KO
+     tiers, weather/terrain icons) keep their hues: they carry meaning. */
   --color-red: #ec5f44;
-  --color-blue: #4a90e2;
+  /* Primary buttons use a tint of this gray (see components/ui/Button.tsx). */
+  --color-blue: #a3a3a3;
   --color-bright-orange: #e76d3f;
   --color-pale-orange: #f09e70;
-  --color-pale-blue: #7ab8e8;
+  --color-pale-blue: #d4d4d4;
   --color-green: #4caf50;
   --color-pale-green: #7bc97e;
   --color-yellow: #f6e34f;
-  --color-white: #f7f9fb;
-  --color-light-gray: #aeb0b2;
-  --color-ash: #837a73;
-  --color-charcoal: #403c3b;
+  --color-white: #f5f5f5;
+  --color-light-gray: #a8a8a8;
+  --color-ash: #7a7a7a;
+  --color-charcoal: #3d3d3d;
   --color-carbon: #2a2a2a;
-  /* "Ink" dark-mode neutrals: cool near-blacks with clear value steps, so
-     panels separate from the page and the warm orange/yellow accents pop.
-     The warm grays above stay for light-mode text and borders. */
-  --color-ink: #111214;
-  --color-ink-raised: #1c1d21;
-  --color-ink-field: #2a2b31;
-  --color-ink-hover: #33353c;
-  --color-ink-chip: #3d3f47;
+  /* "Ink" dark-mode neutrals: neutral near-blacks with clear value steps, so
+     panels separate from the page. The grays above stay for light-mode text
+     and borders. */
+  --color-ink: #121212;
+  --color-ink-raised: #1b1b1b;
+  --color-ink-field: #262626;
+  --color-ink-hover: #2f2f2f;
+  --color-ink-chip: #3a3a3a;
   /* Slate is the input-field fill (bg-slate); light mode overrides it below. */
   --color-slate: var(--color-ink-field);
   /* Neutral chip fill (ability, empty move slot, held-item badge); the
@@ -41,9 +45,9 @@
   --color-surface-hover: var(--color-ink-hover);
   --color-text: var(--color-white);
   --color-text-muted: var(--color-light-gray);
-  --color-primary: var(--color-bright-orange);
-  --color-primary-hover: var(--color-pale-orange);
-  --color-accent: var(--color-yellow);
+  --color-primary: #e5e5e5;
+  --color-primary-hover: #ffffff;
+  --color-accent: #a3a3a3;
   --color-error: #d43030;
   --breakpoint-sm: 420px;
   --breakpoint-md: 800px;
@@ -102,18 +106,21 @@
 
   --field-accent: var(--color-primary);
 
-  /* Attacker/Defender identity accents — warm vs cool for clear distinction.
-     Pale orange stays in the Talonflame family and reads as plumage, not the
-     saturated alert red (--color-error #d43030), so a panel never looks errored. */
-  --color-attacker: var(--color-pale-orange);
-  --color-defender: var(--color-pale-blue);
+  /* Attacker/Defender accents (the panel dot and the field focus line). One
+     gray for both sides: the panel headings tell them apart. */
+  --color-attacker: #e5e5e5;
+  --color-defender: var(--color-attacker);
 
   /* Button label colors for the soft-tint variants (primary = blue tint,
      danger = red tint; see components/ui/Button.tsx). A lighter shade on the
      dark Ink surfaces; light mode overrides with a deeper shade, so the label
      keeps its contrast on the 15% tint in both themes. */
-  --color-button-primary-text: var(--color-pale-blue);
+  --color-button-primary-text: #f5f5f5;
   --color-button-danger-text: color-mix(in srgb, var(--color-red) 65%, white);
+
+  /* Label on a solid primary fill (bg-primary): dark on the light-gray
+     primary; light mode flips both. */
+  --color-on-primary: #121212;
 }
 
 body {
@@ -204,24 +211,26 @@ body {
   --color-surface-hover: var(--color-light-gray);
   --color-text: var(--color-charcoal);
   --color-text-muted: var(--color-ash);
-  --color-primary: var(--color-bright-orange);
-  --color-primary-hover: var(--color-pale-orange);
-  --color-accent: var(--color-yellow);
+  --color-primary: #262626;
+  --color-primary-hover: #525252;
+  --color-on-primary: #ffffff;
+  --color-accent: #737373;
+  --color-attacker: #404040;
+  --color-blue: #525252;
+  --color-pale-blue: #8c8c8c;
   --color-error: #c83030;
-  --color-button-primary-text: color-mix(in srgb, var(--color-blue) 70%, black);
+  --color-button-primary-text: #1f1f1f;
   --color-button-danger-text: color-mix(in srgb, var(--color-red) 75%, black);
   /* Slate is the input-field fill (bg-slate). In dark mode it's a mid-gray; in
      light mode it reads as a bright field that pops against the grayer panels
      it usually sits on — lighter than --color-surface, not darker. */
   --color-slate: color-mix(in srgb, var(--color-white) 90%, var(--color-ash));
-  /* A cool slate for the neutral chip fill. The too-light light-gray washed out
-     and a plain gray read as dead next to the vivid move chips; this subtle
-     blue-gray looks intentional and keeps the white label text legible. */
-  --color-neutral-chip: #5b6470;
-  /* Action chips sit beside the bright blue swap chip on the gray panels; the
-     neutral-chip blue-gray reads too heavy there, so they use a lighter gray
-     that still keeps the white icon legible. */
-  --color-action-chip: #8a929c;
+  /* A mid gray for the neutral chip fill: dark enough to keep the white label
+     text legible. */
+  --color-neutral-chip: #5c5c5c;
+  /* Action chips (swap, share, copy) use a lighter gray that still keeps the
+     white icon legible. */
+  --color-action-chip: #8c8c8c;
   /* Field underline needs a dark rule to show on the bright light-mode fill. */
   --color-field-underline: color-mix(
     in srgb,

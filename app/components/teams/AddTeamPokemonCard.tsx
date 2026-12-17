@@ -41,14 +41,14 @@ export const AddTeamPokemonCard = () => {
         <div className="bg-surface border-border absolute inset-x-0 top-0 z-30 flex min-h-full flex-col gap-2 rounded-lg border p-4 shadow-lg">
           <div className="border-border flex gap-1 rounded border p-0.5 text-xs">
             <button
-              className={`flex-1 rounded px-2 py-1 ${mode === 'new' ? 'bg-primary text-white' : 'text-text-dim hover:text-text'}`}
+              className={`flex-1 rounded px-2 py-1 ${mode === 'new' ? 'bg-primary text-on-primary' : 'text-text-dim hover:text-text'}`}
               type="button"
               onClick={() => setMode('new')}
             >
               New
             </button>
             <button
-              className={`flex-1 rounded px-2 py-1 ${mode === 'library' ? 'bg-primary text-white' : 'text-text-dim hover:text-text'}`}
+              className={`flex-1 rounded px-2 py-1 ${mode === 'library' ? 'bg-primary text-on-primary' : 'text-text-dim hover:text-text'}`}
               type="button"
               onClick={() => setMode('library')}
             >
