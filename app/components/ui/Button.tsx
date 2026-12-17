@@ -9,24 +9,29 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: ComponentType<SVGProps<SVGSVGElement>>
 }
 
-// Soft tints ("D2" on /design): a 15% fill of the role color with the label
-// in that color. Primary (constructive: Create, Save) is blue; danger
-// (Delete, Remove) is red. The brand orange stays an accent, not a button.
-// Exported for links styled as buttons (TeamPokemonCard's Edit).
+// Mono buttons ("M1" on /design). Primary (Create, Save, Edit) is a solid fill
+// in the primary color: light on the dark theme, near-black on the light theme.
+// Danger (Delete, Remove) is a red outline with red text; red is only for
+// destructive actions and errors. Every variant has a 1px border (transparent
+// for tertiary), so all variants have the same height. Hover changes only the
+// fill or the text color: no lift. Exported for links styled as buttons
+// (TeamPokemonCard's Edit).
 export const buttonVariantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-blue/15 hover:bg-blue/25 text-button-primary-text disabled:opacity-50 disabled:hover:bg-blue/15',
+    'border border-primary bg-primary text-on-primary hover:border-primary-hover hover:bg-primary-hover disabled:opacity-50 disabled:hover:border-primary disabled:hover:bg-primary',
   secondary:
     'border border-border bg-transparent text-text-dim hover:text-text disabled:opacity-50 disabled:hover:text-text-dim',
   tertiary:
-    'bg-transparent text-text-muted hover:text-text disabled:opacity-50 disabled:hover:text-text-muted',
+    'border border-transparent bg-transparent text-text-muted hover:text-text disabled:opacity-50 disabled:hover:text-text-muted',
   danger:
-    'bg-red/15 hover:bg-red/25 text-button-danger-text disabled:opacity-50 disabled:hover:bg-red/15',
+    'border border-red/60 bg-transparent text-button-danger-text hover:bg-red/10 disabled:opacity-50 disabled:hover:bg-transparent',
 }
 
+// Fixed heights: md is 34px, the height of an md field (fields/fieldClasses.ts),
+// so a button next to a field lines up. Icon-only buttons are square.
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'px-3 py-1.5 text-xs',
-  md: 'px-4 py-2 text-sm',
+  sm: 'h-7 px-3 text-xs',
+  md: 'h-8.5 px-4 text-sm',
 }
 
 const iconSizeClasses: Record<ButtonSize, string> = {
