@@ -1,4 +1,5 @@
 import {
+  type ReactNode,
   useCallback,
   useEffect,
   useId,
@@ -48,6 +49,10 @@ interface Properties {
   // No effect at this time: with the labels hidden, every typeahead has the
   // same spacing. Kept so that dense layouts can still mark their fields.
   compact?: boolean
+  // A small (20px) icon at the start of the input (see FieldIcons.tsx), in
+  // place of the hidden label. null keeps the icon space with nothing in it
+  // (a move field with no move yet), so its text still lines up.
+  icon?: ReactNode
 }
 
 export const Typeahead = ({
@@ -62,6 +67,7 @@ export const Typeahead = ({
   getLabel,
   className,
   disabled = false,
+  icon,
 }: Properties) => {
   const displayValue = useCallback(
     (v: string) => (getLabel ? getLabel(v) : v),
@@ -219,9 +225,17 @@ export const Typeahead = ({
       {/* Screen-reader-only; the label shows as the placeholder. */}
       <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
       <div className="relative">
+        {icon && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1.5 flex size-5 -translate-y-1/2 items-center justify-center"
+          >
+            {icon}
+          </span>
+        )}
         <input
           autoComplete="off"
-          className={INPUT_CLASS}
+          className={`${INPUT_CLASS} ${icon !== undefined ? 'pl-8' : ''}`}
           disabled={disabled}
           id={inputId}
           ref={inputReference}

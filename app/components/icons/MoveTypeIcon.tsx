@@ -44,6 +44,10 @@ const TYPE_ICONS: Record<PokemonType, string> = {
   Stellar: stellarIcon,
 }
 
+// The glyph URL for a type (a dark silhouette; recolor it with
+// `brightness-0 invert`, as MoveTypeIcon does).
+export const moveTypeGlyphUrl = (type: PokemonType): string => TYPE_ICONS[type]
+
 // The glyphs ship as dark silhouettes on transparency; `brightness-0 invert`
 // recolors them white so they read against the type-hued move-chip fill.
 export const MoveTypeIcon = ({ type }: { type: PokemonType }) => {

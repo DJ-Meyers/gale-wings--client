@@ -1,3 +1,4 @@
+import { NatureFieldIcon } from '~/components/fields/FieldIcons'
 import { Typeahead } from '~/components/fields/Typeahead'
 import { naturesList } from '~/data/natures'
 
@@ -36,6 +37,7 @@ export const NatureSelectField = ({
   <Typeahead
     compact={compact}
     getLabel={(v) => (compact ? v : (natureLabelMap.get(v) ?? v))}
+    icon={<NatureFieldIcon nature={value} />}
     label="Nature"
     options={natureNames}
     value={value}
