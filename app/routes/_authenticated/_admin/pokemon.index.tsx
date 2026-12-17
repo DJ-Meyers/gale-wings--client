@@ -1,11 +1,10 @@
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
 
 import { PlusIcon } from '~/components/icons'
 import { PokemonWithItemIcon } from '~/components/icons/PokemonWithItemIcon'
-import { useCreatePokemon, useListLibrary } from '~/hooks/api/pokemon'
+import { useListLibrary } from '~/hooks/api/pokemon'
 import { useDebouncedValue } from '~/hooks/useDebouncedValue'
-import { PokemonSelectField } from '~/components/fields/PokemonSelectField'
 import { SelectField } from '~/components/fields/SelectField'
 import { TextField } from '~/components/fields/TextField'
 import { Button } from '~/components/ui/Button'
@@ -23,51 +22,20 @@ const PokemonLibraryPage = () => {
     sortBy,
   })
   const navigate = useNavigate()
-  const { createPokemon, isCreatePokemonPending } = useCreatePokemon()
-  const [newSpecies, setNewSpecies] = useState('')
-
-  // Same pairing as "New team name" + Create on /teams, but with a species
-  // typeahead. The new pokemon opens in its editor.
-  const handleCreate = (event: FormEvent) => {
-    event.preventDefault()
-    if (!newSpecies) return
-    createPokemon(
-      { species: newSpecies },
-      {
-        onSuccess: (created) => {
-          if (!created) return
-          setNewSpecies('')
-          void navigate({
-            to: '/pokemon/$slug',
-            params: { slug: created.slug },
-          })
-        },
-      },
-    )
-  }
 
   return (
     <div>
-      {/* Below sm, the species + Create pair wraps under the title so it
-          fits the 360px minimum viewport. */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+      {/* Create opens an empty editor on /pokemon/new; the species is picked
+          there, and Save creates the pokemon. */}
+      <div className="mb-6 flex items-center justify-between gap-4">
         <h1 className="text-2xl font-bold">Pokémon</h1>
-        <form className="flex w-full gap-2 sm:w-auto" onSubmit={handleCreate}>
-          <div className="min-w-0 flex-1 sm:w-56 sm:flex-none">
-            <PokemonSelectField
-              className="!mb-0"
-              value={newSpecies}
-              onChange={setNewSpecies}
-            />
-          </div>
-          <Button
-            disabled={isCreatePokemonPending || !newSpecies}
-            icon={PlusIcon}
-            type="submit"
-          >
-            Create
-          </Button>
-        </form>
+        <Button
+          icon={PlusIcon}
+          type="button"
+          onClick={() => void navigate({ to: '/pokemon/new' })}
+        >
+          Create
+        </Button>
       </div>
 
       <div className="mb-4 flex items-center gap-2">

@@ -9,7 +9,8 @@ interface PokemonEditorHeaderProps {
   // The pokemon's own name, or '' when it has none (the species stands in).
   name: string
   onSave: () => void
-  onDelete: () => void
+  // Omitted on /pokemon/new: a draft has nothing to delete.
+  onDelete?: () => void
   saveDisabled: boolean
   // Pending long enough to show "Saving…" (see useDelayedFlag).
   showSaving: boolean
@@ -19,7 +20,8 @@ interface PokemonEditorHeaderProps {
 }
 
 // Same chrome as the team detail page: back link on the left, Save (primary)
-// and Delete (danger) on the right (icon-only below md).
+// and Delete (danger) on the right (icon-only below md). A draft (no species
+// yet) shows "New Pokémon" as its title.
 export const PokemonEditorHeader = ({
   species,
   name,
@@ -55,20 +57,26 @@ export const PokemonEditorHeader = ({
           >
             <span className="hidden md:inline">{saveLabel}</span>
           </Button>
-          <Button
-            aria-label="Delete Pokémon"
-            icon={TrashIcon}
-            title="Delete Pokémon"
-            type="button"
-            variant="danger"
-            onClick={onDelete}
-          >
-            <span className="hidden md:inline">Delete Pokémon</span>
-          </Button>
+          {onDelete && (
+            <Button
+              aria-label="Delete Pokémon"
+              icon={TrashIcon}
+              title="Delete Pokémon"
+              type="button"
+              variant="danger"
+              onClick={onDelete}
+            >
+              <span className="hidden md:inline">Delete Pokémon</span>
+            </Button>
+          )}
         </div>
       </div>
-      <h1 className="truncate text-2xl font-bold">{name || species}</h1>
-      {name && <p className="text-text-dim truncate text-xs">{species}</p>}
+      <h1 className="truncate text-2xl font-bold">
+        {name || species || 'New Pokémon'}
+      </h1>
+      {name && species && (
+        <p className="text-text-dim truncate text-xs">{species}</p>
+      )}
       {error && <p className="mt-2 text-sm text-red-500">{error}</p>}
     </div>
   )
