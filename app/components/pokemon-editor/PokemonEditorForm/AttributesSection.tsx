@@ -4,10 +4,10 @@ import { AbilitySelectField } from '~/components/fields/AbilitySelectField'
 import { ItemSelectField } from '~/components/fields/ItemSelectField'
 import { NatureSelectField } from '~/components/fields/NatureSelectField'
 import { PokemonSelectField } from '~/components/fields/PokemonSelectField'
+import { PokemonWithItemIcon } from '~/components/icons/PokemonWithItemIcon'
 import { useSpeciesAbilities } from '~/hooks/api/data'
 import type { ChampionsPokemon } from '~/types'
 
-import { SectionHeading } from './SectionHeading'
 import type { PokemonEditorFormApi } from './usePokemonEditorForm'
 
 interface AttributesSectionProps {
@@ -16,50 +16,63 @@ interface AttributesSectionProps {
 
 export const AttributesSection = ({ form }: AttributesSectionProps) => {
   const species = useStore(form.store, (s) => s.values.pokemon.species)
+  const item = useStore(form.store, (s) => s.values.pokemon.item)
   const { speciesAbilities } = useSpeciesAbilities(species)
 
   return (
-    <section className="flex flex-col">
-      <SectionHeading>Attributes</SectionHeading>
-      <form.Field name="pokemon.species">
-        {(field) => (
-          <PokemonSelectField
-            value={field.state.value}
-            onChange={(v) =>
-              field.handleChange(v as ChampionsPokemon['species'])
-            }
-          />
-        )}
-      </form.Field>
-      <form.Field name="pokemon.nature">
-        {(field) => (
-          <NatureSelectField
-            value={field.state.value}
-            onChange={(v) => field.handleChange(v as ChampionsPokemon['nature'])}
-          />
-        )}
-      </form.Field>
-      <form.Field name="pokemon.ability">
-        {(field) => (
-          <AbilitySelectField
-            speciesAbilities={speciesAbilities ?? []}
-            value={field.state.value}
-            onChange={(v) =>
-              field.handleChange(v as ChampionsPokemon['ability'])
-            }
-          />
-        )}
-      </form.Field>
-      <form.Field name="pokemon.item">
-        {(field) => (
-          <ItemSelectField
-            value={field.state.value ?? ''}
-            onChange={(v) =>
-              field.handleChange((v || undefined) as ChampionsPokemon['item'])
-            }
-          />
-        )}
-      </form.Field>
+    <section className="px-4 pt-3 pb-4">
+      <div className="flex items-center gap-2">
+        <PokemonWithItemIcon item={item} species={species} />
+        <div className="min-w-0 flex-1">
+          <form.Field name="pokemon.species">
+            {(field) => (
+              <PokemonSelectField
+                compact
+                value={field.state.value}
+                onChange={(v) =>
+                  field.handleChange(v as ChampionsPokemon['species'])
+                }
+              />
+            )}
+          </form.Field>
+        </div>
+      </div>
+      <div className="grid grid-cols-1 gap-x-3 sm:grid-cols-2">
+        <form.Field name="pokemon.nature">
+          {(field) => (
+            <NatureSelectField
+              compact
+              value={field.state.value}
+              onChange={(v) =>
+                field.handleChange(v as ChampionsPokemon['nature'])
+              }
+            />
+          )}
+        </form.Field>
+        <form.Field name="pokemon.ability">
+          {(field) => (
+            <AbilitySelectField
+              compact
+              speciesAbilities={speciesAbilities ?? []}
+              value={field.state.value}
+              onChange={(v) =>
+                field.handleChange(v as ChampionsPokemon['ability'])
+              }
+            />
+          )}
+        </form.Field>
+        <form.Field name="pokemon.item">
+          {(field) => (
+            <ItemSelectField
+              compact
+              value={field.state.value ?? ''}
+              onChange={(v) =>
+                field.handleChange((v || undefined) as ChampionsPokemon['item'])
+              }
+            />
+          )}
+        </form.Field>
+      </div>
     </section>
   )
 }

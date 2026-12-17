@@ -30,12 +30,14 @@ export const StatPointsSection = ({ form }: StatPointsSectionProps) => {
   const n = pokemon.nature ? natureMap.get(pokemon.nature) : undefined
 
   return (
-    <section>
-      <SectionHeading>Stat points</SectionHeading>
+    <section className="px-4 pt-3 pb-4">
+      <div className="flex items-baseline justify-between">
+        <SectionHeading>Stat points</SectionHeading>
+        <span className={FIELD_LABEL_CLASS}>
+          {totalSp} / {MAX_TOTAL_SP}
+        </span>
+      </div>
       <div className="flex flex-col gap-1">
-        <div className={FIELD_LABEL_CLASS}>
-          SP: {totalSp} / {MAX_TOTAL_SP}
-        </div>
         <div className="flex flex-wrap gap-2">
           {STAT_KEYS.map((stat) => {
             const natureMod = natureModifier(n, stat)

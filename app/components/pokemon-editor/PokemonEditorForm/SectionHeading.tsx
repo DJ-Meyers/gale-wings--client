@@ -3,7 +3,7 @@ interface SectionHeadingProps {
 }
 
 export const SectionHeading = ({ children }: SectionHeadingProps) => (
-  <h2 className="text-text-dim mb-3 text-sm font-semibold uppercase">
+  <h2 className="text-text-heading mb-2 text-xs font-bold tracking-wider uppercase">
     {children}
   </h2>
 )
