@@ -21,13 +21,17 @@ export const AttributesSection = ({ form }: AttributesSectionProps) => {
 
   return (
     <section className="px-4 pt-3 pb-4">
-      <div className="flex items-center gap-2">
+      {/* The species input aligns with the bottom of the 40px sprite, and its
+          bottom margin moves to this row, so the gap to the next row starts
+          below the sprite. */}
+      <div className="mb-3 flex items-end gap-2">
         <PokemonWithItemIcon item={item} species={species} />
         <div className="min-w-0 flex-1">
           <form.Field name="pokemon.species">
             {(field) => (
               <PokemonSelectField
                 compact
+                className="!mb-0"
                 value={field.state.value}
                 onChange={(v) =>
                   field.handleChange(v as ChampionsPokemon['species'])

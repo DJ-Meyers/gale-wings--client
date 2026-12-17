@@ -38,7 +38,6 @@ export const AliasSearch = () => {
       <TextField
         autoFocus
         label="Search a name or alias"
-        placeholder="e.g. Jet, eq, vest…"
         value={query}
         onChange={setQuery}
       />

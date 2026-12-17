@@ -10,7 +10,6 @@ export const PokemonNameField = () => {
     <div className="min-w-0 flex-1">
       <TextField
         label="Name"
-        placeholder="e.g. Standard Ursh"
         value={name}
         onChange={onNameChange}
       />

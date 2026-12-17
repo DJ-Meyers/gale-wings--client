@@ -11,7 +11,6 @@ export const PokemonNotesField = () => {
       <TextAreaField
         className="resize-y"
         label="Notes"
-        placeholder="Notes..."
         rows={2}
         value={notes}
         onChange={onNotesChange}

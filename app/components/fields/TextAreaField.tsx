@@ -17,10 +17,13 @@ export const TextAreaField = ({
   label,
   size,
   id,
+  placeholder,
   ...rest
 }: Properties) => {
   const generatedId = useId()
   const textareaId = id ?? generatedId
+  // The label is screen-reader-only, so it shows as the placeholder.
+  const shownPlaceholder = label ?? placeholder
 
   return (
     <div>
@@ -29,6 +32,7 @@ export const TextAreaField = ({
         {...rest}
         className={fieldClass(size, className)}
         id={textareaId}
+        placeholder={shownPlaceholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />

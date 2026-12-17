@@ -35,19 +35,12 @@ export const TeamTagsEditor = () => {
       {/* Sits on the same row as the Team Name field, in the same shared field
           style; only the weight is lighter, since tags aren't the heading. At
           the tag limit the field is disabled (not hidden) so it stays in place,
-          with the placeholder explaining why. */}
+          with the label (shown as the placeholder) explaining why. */}
       <TextField
         disabled={atLimit}
         id="team-tags"
-        label="Tags"
+        label={atLimit ? `Tags (max ${MAX_TEAM_TAGS})` : 'Tags'}
         maxLength={MAX_TEAM_TAG_LENGTH}
-        placeholder={
-          atLimit
-            ? `Max ${MAX_TEAM_TAGS} tags`
-            : tags.length === 0
-              ? 'Add a tag…'
-              : 'Add…'
-        }
         value={draft}
         onBlur={commit}
         onChange={setDraft}
