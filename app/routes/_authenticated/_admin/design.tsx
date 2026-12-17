@@ -6,14 +6,17 @@ import { toast } from 'sonner'
 import { Button } from '~/components/ui/Button'
 import { Fieldset } from '~/components/ui/Fieldset'
 import { CheckboxField } from '~/components/fields/CheckboxField'
+import { PokemonSelectField } from '~/components/fields/PokemonSelectField'
 import { BoostSelectField } from '~/components/fields/BoostSelectField'
 import { NumberField } from '~/components/fields/NumberField'
 import { SelectField } from '~/components/fields/SelectField'
 import { TextAreaField } from '~/components/fields/TextAreaField'
 import { TextField } from '~/components/fields/TextField'
 import {
+  AddToLibraryIcon,
   AuroraVeilIcon,
   CalculatorIcon,
+  ChevronUpIcon,
   ClockIcon,
   CritIcon,
   EditIcon,
@@ -29,6 +32,7 @@ import {
   PsychicTerrainIcon,
   ReflectIcon,
   RuinIcon,
+  SaveIcon,
   SingleTargetIcon,
   StarIcon,
   SwapIcon,
@@ -276,6 +280,173 @@ const PANEL_INPUT_VARIANTS: InputVariant[] = [
   },
 ]
 
+// Mono button proposals (for review, not wired into Button yet). The D2 soft
+// tint read too flat on a real page, and the mono palette turned its blue
+// into gray. Each scheme gives `primary` (Create, Save, Save to library, Edit)
+// and `danger` (Delete, Remove) a look that fits the monochrome UI.
+//
+// The classes ride on the tertiary variant (no fill of its own) with `!`
+// overrides. Every scheme has a 1px border (transparent when the look has no
+// edge), and md buttons are a fixed 34px tall (h-8.5): the height of an md
+// field, with or without an icon. Hover changes only the fill: no lift.
+type ButtonScheme = {
+  name: string
+  note: string
+  primary: string
+  danger: string
+}
+
+// A 1px light edge on top plus a soft drop shadow.
+const RAISED_SHADOW =
+  'shadow-[inset_0_1px_0_color-mix(in_srgb,var(--color-white)_14%,transparent),0_1px_2px_color-mix(in_srgb,var(--color-ink)_40%,transparent)]'
+const SOLID_PRIMARY =
+  '!border-primary !bg-primary enabled:hover:!border-primary-hover enabled:hover:!bg-primary-hover !text-on-primary'
+
+const MONO_BUTTON_SCHEMES: ButtonScheme[] = [
+  {
+    name: 'D2 · Applied today (reference)',
+    note: 'The flat 15% tint. With the mono palette, primary is a gray tint.',
+    primary:
+      '!border-transparent !bg-blue/15 enabled:hover:!bg-blue/25 !text-button-primary-text',
+    danger:
+      '!border-transparent !bg-red/15 enabled:hover:!bg-red/25 !text-button-danger-text',
+  },
+  {
+    name: 'M1 · Solid primary, outlined delete',
+    note: 'Primary is a solid fill in the primary color (light on dark, dark on light). Delete is a red outline with red text.',
+    primary: SOLID_PRIMARY,
+    danger:
+      '!border-red/60 !bg-transparent enabled:hover:!bg-red/10 !text-button-danger-text',
+  },
+  {
+    name: 'M2 · Raised gray',
+    note: 'A gray tint with a border, a light top edge, and a drop shadow. Delete has the same shape in red.',
+    primary: `!border-text/25 !bg-text/15 enabled:hover:!bg-text/25 !text-text ${RAISED_SHADOW}`,
+    danger: `!border-red/40 !bg-red/15 enabled:hover:!bg-red/25 !text-button-danger-text ${RAISED_SHADOW}`,
+  },
+  {
+    name: 'M3 · Outline',
+    note: 'No fill. A border in the text color for primary and in red for delete. A light fill shows on hover.',
+    primary:
+      '!border-text/60 !bg-transparent enabled:hover:!bg-text/10 !text-text',
+    danger:
+      '!border-red/60 !bg-transparent enabled:hover:!bg-red/10 !text-button-danger-text',
+  },
+  {
+    name: 'M4 · Solid primary, quiet delete',
+    note: 'Primary as in M1. Delete is red text only, with a red tint on hover. Delete is the least visible action.',
+    primary: SOLID_PRIMARY,
+    danger:
+      '!border-transparent !bg-transparent enabled:hover:!bg-red/15 !text-button-danger-text',
+  },
+  {
+    name: 'M5 · Hard offset shadow',
+    note: 'A solid primary and a red outline, each with a hard 3px shadow at the bottom right. A flat print look that fits the mono font.',
+    primary: `${SOLID_PRIMARY} shadow-[3px_3px_0_var(--color-text-faint)]`,
+    danger:
+      '!border-red/70 !bg-bg enabled:hover:!bg-red/10 !text-button-danger-text shadow-[3px_3px_0_color-mix(in_srgb,var(--color-red)_45%,transparent)]',
+  },
+]
+
+// md buttons: 34px, the md field height (see fields/fieldClasses.ts).
+const LABELED_MD = '!h-8.5 !py-0'
+
+// The /pokemon list header: species typeahead + Create (disabled until a
+// species is picked). Each row has its own state.
+const MockCreateWidget = ({ className }: { className: string }) => {
+  const [species, setSpecies] = useState('')
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+      <span className="text-xl font-bold">Pokémon</span>
+      <div className="flex w-full gap-2 sm:w-auto">
+        <div className="min-w-0 flex-1 sm:w-56 sm:flex-none">
+          <PokemonSelectField
+            className="!mb-0"
+            value={species}
+            onChange={setSpecies}
+          />
+        </div>
+        <Button
+          className={`border ${LABELED_MD} ${className}`}
+          disabled={!species}
+          variant="tertiary"
+        >
+          Create
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+const ButtonSchemeRow = ({ scheme }: { scheme: ButtonScheme }) => (
+  <div>
+    <div className="mb-2">
+      <div className="text-text-heading text-sm font-semibold">
+        {scheme.name}
+      </div>
+      <div className="text-text-muted text-xs">{scheme.note}</div>
+    </div>
+    {/* Mock page: the create widget, the /pokemon/$slug header (Save and
+        Delete, icon-only below md), and a team card's action chips. */}
+    <div className="bg-bg border-border space-y-5 rounded-lg border p-4">
+      <MockCreateWidget className={scheme.primary} />
+      <div>
+        <div className="mb-3 flex items-center justify-between gap-4">
+          <span className="text-primary inline-flex items-center gap-1 text-sm">
+            <ChevronUpIcon className="h-3.5 w-3.5 -rotate-90" />
+            Back to Pokémon
+          </span>
+          <div className="flex shrink-0 gap-2">
+            <Button
+              aria-label="Save"
+              className={`border ${LABELED_MD} ${scheme.primary}`}
+              icon={SaveIcon}
+              variant="tertiary"
+            >
+              <span className="hidden md:inline">Save</span>
+            </Button>
+            <Button
+              aria-label="Delete Pokémon"
+              className={`border ${LABELED_MD} ${scheme.danger}`}
+              icon={TrashIcon}
+              variant="tertiary"
+            >
+              <span className="hidden md:inline">Delete Pokémon</span>
+            </Button>
+          </div>
+        </div>
+        <h1 className="truncate text-2xl font-bold">Incineroar</h1>
+      </div>
+      <div className="bg-surface border-border flex items-center justify-between gap-2 rounded-lg border p-3">
+        <span className="text-sm font-semibold">Team card</span>
+        <div className="flex shrink-0 items-center gap-1">
+          <Button
+            aria-label="Save to library"
+            className={`border ${scheme.primary}`}
+            icon={AddToLibraryIcon}
+            size="sm"
+            variant="tertiary"
+          />
+          <Button
+            aria-label="Edit"
+            className={`border ${scheme.primary}`}
+            icon={EditIcon}
+            size="sm"
+            variant="tertiary"
+          />
+          <Button
+            aria-label="Remove from team"
+            className={`border ${scheme.danger}`}
+            icon={XIcon}
+            size="sm"
+            variant="tertiary"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+)
+
 const Subsection = ({
   title,
   children,
@@ -458,6 +629,13 @@ const DesignPage = () => {
             </Button>
             <Button variant="tertiary" icon={XIcon} aria-label="Close" />
             <Button variant="secondary" icon={EditIcon} aria-label="Edit" />
+          </div>
+        </Subsection>
+        <Subsection title="Proposed: mono primary + danger — toggle the theme to compare">
+          <div className="grid gap-4 lg:grid-cols-2">
+            {MONO_BUTTON_SCHEMES.map((scheme) => (
+              <ButtonSchemeRow key={scheme.name} scheme={scheme} />
+            ))}
           </div>
         </Subsection>
       </Section>
