@@ -11,7 +11,7 @@ import {
 } from '@tanstack/react-table'
 import { useState } from 'react'
 
-import { ChevronUpIcon, PlusIcon } from '~/components/icons'
+import { ChevronUpIcon, PlusIcon, SearchIcon } from '~/components/icons'
 import { ItemIcon } from '~/components/icons/ItemIcon'
 import { PokemonIcon } from '~/components/icons/PokemonIcon'
 import { TextField } from '~/components/fields/TextField'
@@ -169,27 +169,32 @@ const PokemonLibraryPage = () => {
 
   return (
     <div>
-      {/* Create opens an empty editor on /pokemon/new; the species is picked
-          there, and Save creates the pokemon. */}
-      <div className="mb-6 flex items-center justify-between gap-4">
+      {/* Title, search, and Create in one row. Create opens an empty editor
+          on /pokemon/new; the species is picked there, and Save creates the
+          pokemon. From 640px, the row is a 3-column grid: the search is in
+          the center column at half the content width, so it is centered on
+          the page. Below 640px it moves to its own full-width row under the
+          title and Create. An exact 640px, not sm: this app's sm breakpoint
+          is 420px. */}
+      <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-3 min-[640px]:grid min-[640px]:grid-cols-[1fr_50%_1fr]">
         <h1 className="text-2xl font-bold">Pokémon</h1>
+        <div className="order-last basis-full min-[640px]:order-none">
+          <TextField
+            icon={<SearchIcon className="text-text-dim size-4" />}
+            label="Search"
+            type="search"
+            value={search}
+            onChange={setSearch}
+          />
+        </div>
         <Button
+          className="ml-auto min-[640px]:justify-self-end"
           icon={PlusIcon}
           type="button"
           onClick={() => void navigate({ to: '/pokemon/new' })}
         >
           Create
         </Button>
-      </div>
-
-      <div className="mb-4">
-        <TextField
-          aria-label="Search library"
-          placeholder="Search by name, species, item, or ability…"
-          type="search"
-          value={search}
-          onChange={setSearch}
-        />
       </div>
 
       {isLibraryPending ? (
