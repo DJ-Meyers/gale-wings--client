@@ -37,7 +37,6 @@ export const AbilitySelectField = ({
       label="Ability"
       leadingOptions={speciesAbilities}
       options={otherAbilities}
-      placeholder="Search abilities..."
       value={value}
       onChange={onChange}
     />

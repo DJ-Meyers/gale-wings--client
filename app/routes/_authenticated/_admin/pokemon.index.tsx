@@ -54,7 +54,6 @@ const PokemonLibraryPage = () => {
         <form className="flex w-full gap-2 sm:w-auto" onSubmit={handleCreate}>
           <div className="min-w-0 flex-1 sm:w-56 sm:flex-none">
             <PokemonSelectField
-              hideLabel
               className="!mb-0"
               value={newSpecies}
               onChange={setNewSpecies}

@@ -19,7 +19,6 @@ export const ModifierStatusField = ({ side }: Properties) => {
         getLabel={(v) => STATUS_LABELS[v] ?? v}
         label="Status"
         options={STATUS_VALUES}
-        placeholder="Search status..."
         value={status}
         onChange={setStatus}
       />

@@ -40,16 +40,14 @@ interface Properties {
   // one of its aliases contains the query: 'indd' finds both Indeedee forms
   // ('indd', 'inddf'), 'bascf' finds only Basculegion-F.
   aliases?: Readonly<Partial<Record<string, readonly string[]>>>
-  placeholder?: string
   allowEmpty?: boolean
   emptyLabel?: string
   getLabel?: (value: string) => string
   className?: string
   disabled?: boolean
+  // No effect at this time: with the labels hidden, every typeahead has the
+  // same spacing. Kept so that dense layouts can still mark their fields.
   compact?: boolean
-  // Keep the label for screen readers only, for a field that sits inline
-  // with its own button (the "new Pokémon" species + Create pair).
-  hideLabel?: boolean
 }
 
 export const Typeahead = ({
@@ -59,14 +57,11 @@ export const Typeahead = ({
   options,
   leadingOptions = [],
   aliases,
-  placeholder,
   allowEmpty = false,
   emptyLabel = '(none)',
   getLabel,
   className,
   disabled = false,
-  compact = false,
-  hideLabel = false,
 }: Properties) => {
   const displayValue = useCallback(
     (v: string) => (getLabel ? getLabel(v) : v),
@@ -218,16 +213,11 @@ export const Typeahead = ({
 
   return (
     <div
-      className={`relative ${compact ? 'mb-1' : 'mb-3'} ${className ?? ''}`}
+      className={`relative mb-3 ${className ?? ''}`}
       ref={containerReference}
     >
-      {hideLabel ? (
-        <label className="sr-only" htmlFor={inputId}>
-          {label}
-        </label>
-      ) : (
-        <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
-      )}
+      {/* Screen-reader-only; the label shows as the placeholder. */}
+      <FieldLabel htmlFor={inputId}>{label}</FieldLabel>
       <div className="relative">
         <input
           autoComplete="off"
@@ -235,7 +225,7 @@ export const Typeahead = ({
           disabled={disabled}
           id={inputId}
           ref={inputReference}
-          placeholder={placeholder}
+          placeholder={label}
           type="text"
           value={query}
           onChange={handleInputChange}

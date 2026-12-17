@@ -38,7 +38,6 @@ export const NatureSelectField = ({
     getLabel={(v) => (compact ? v : (natureLabelMap.get(v) ?? v))}
     label="Nature"
     options={natureNames}
-    placeholder="Search natures..."
     value={value}
     onChange={onChange}
   />

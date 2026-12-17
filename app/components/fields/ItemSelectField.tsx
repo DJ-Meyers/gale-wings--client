@@ -23,7 +23,6 @@ export const ItemSelectField = ({
       emptyLabel="(none)"
       label="Item"
       options={items ?? []}
-      placeholder="Search items..."
       value={value}
       onChange={onChange}
     />

@@ -47,7 +47,6 @@ export const MoveSelectField = ({
       label={label ?? 'Move'}
       leadingOptions={guided ? learnableMoves : undefined}
       options={options ?? (guided ? otherMoves : moves) ?? []}
-      placeholder="Search moves..."
       value={value}
       onChange={onChange}
     />

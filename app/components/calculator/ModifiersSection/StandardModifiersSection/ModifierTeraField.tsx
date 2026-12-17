@@ -18,7 +18,6 @@ export const ModifierTeraField = ({ side }: Properties) => {
         emptyLabel="(none)"
         label="Tera Type"
         options={TYPE_NAMES}
-        placeholder="Search types..."
         value={teraType}
         onChange={setTeraType}
       />
