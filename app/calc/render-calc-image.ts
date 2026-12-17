@@ -2,22 +2,25 @@ import { typeColor, type PokemonType } from '@dj-meyers/gale-wings/constants'
 import { getSpriteUrl } from '@dj-meyers/gale-wings/sprites'
 
 import { itemSpriteUrl } from '~/components/icons/ItemIcon'
+import { moveTypeGlyphUrl } from '~/components/icons/MoveTypeIcon'
 
 import type { KoTier } from './classify-ko-range'
 
 // Draws a calc result as a shareable PNG card on a canvas: both sprites with
-// the move between them in its type color, the Showdown setup line, the damage range in the KO
+// the move (its type glyph and name) between them in its type color, the
+// Showdown setup line, the damage range in the KO
 // tier color, the KO chance, and the HP line. A held item shows as a badge
 // on the lower-right corner of its sprite, as in the app.
 //
 // The card fills the whole image. Its corners are transparent, so the PNG
 // sits on any chat background as a rounded card. It always uses the dark
-// "Ink" palette, so a shared image looks the same in every theme. These hex values copy the dark tokens in
-// app/index.css (canvas cannot read CSS variables). Keep them in sync.
-const INK_RAISED = '#1c1d21'
-const INK_CHIP = '#3d3f47'
-const TEXT = '#f7f9fb'
-const TEXT_MUTED = '#aeb0b2'
+// "Ink" palette, so a shared image looks the same in every theme. These hex
+// values copy the dark tokens in app/index.css (a canvas cannot read CSS
+// variables). Keep them in sync.
+const INK_RAISED = '#1b1b1b'
+const INK_CHIP = '#3a3a3a'
+const TEXT = '#f5f5f5'
+const TEXT_MUTED = '#a8a8a8'
 
 const KO_TIER_HEX: Record<KoTier, string> = {
   0: '#4caf50',
@@ -40,7 +43,14 @@ const BOTTOM_PAD = 52
 const SPRITE_SIZE = 176
 const ITEM_SIZE = 56
 const ITEM_CHIP_PAD = 6
-const FONT_FAMILY = 'system-ui, -apple-system, "Segoe UI", sans-serif'
+const GLYPH_SIZE = 30
+const GLYPH_GAP = 10
+// The weights the card draws with (see font()).
+const FONT_WEIGHTS = [400, 500, 600, 700]
+
+// The app font (Obvia Mono): read from the body, so the card always matches
+// the page. Read at render time, when the stylesheet is loaded.
+const fontFamily = () => getComputedStyle(document.body).fontFamily
 
 export type CalcImageInput = {
   attackerSpecies: string
@@ -89,9 +99,28 @@ const loadSprite = (species: string) =>
 const loadItem = (item: string) =>
   item ? loadImage(itemSpriteUrl(item)) : Promise.resolve(null)
 
+// The glyphs are bundled with the app (same origin), so they do not taint
+// the canvas.
+const loadGlyph = (type: PokemonType | undefined) =>
+  type ? loadImage(moveTypeGlyphUrl(type)) : Promise.resolve(null)
+
+// A canvas draws with a web font only after the browser loads it; before
+// that it silently falls back. @font-face files load on first use, so ask for
+// each weight once and wait for it.
+let fontsReady: Promise<unknown> | undefined
+const loadFonts = () => {
+  fontsReady ??= Promise.all(
+    FONT_WEIGHTS.map((weight) =>
+      document.fonts.load(`${weight} 32px ${fontFamily()}`),
+    ),
+  ).catch(() => undefined)
+  return fontsReady
+}
+
 export const preloadCalcImageSprites = (
   ...sides: { species: string; item: string }[]
 ): void => {
+  void loadFonts()
   for (const { species, item } of sides) {
     void loadSprite(species)
     void loadItem(item)
@@ -99,7 +128,23 @@ export const preloadCalcImageSprites = (
 }
 
 const font = (weight: number, size: number) =>
-  `${weight} ${size}px ${FONT_FAMILY}`
+  `${weight} ${size}px ${fontFamily()}`
+
+// The glyphs ship as dark silhouettes. Recolor one white (as MoveTypeIcon
+// does with `brightness-0 invert`): draw it, then fill only its pixels.
+const whiteGlyph = (glyph: HTMLImageElement): HTMLCanvasElement => {
+  const size = GLYPH_SIZE * SCALE
+  const canvas = document.createElement('canvas')
+  canvas.width = size
+  canvas.height = size
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return canvas
+  ctx.drawImage(glyph, 0, 0, size, size)
+  ctx.globalCompositeOperation = 'source-in'
+  ctx.fillStyle = TEXT
+  ctx.fillRect(0, 0, size, size)
+  return canvas
+}
 
 const SETUP_FONT = font(500, 28)
 
@@ -184,19 +229,23 @@ const drawItemBadge = (
   )
 }
 
-// The move name in a pill between the sprites, with an arrow that points at
-// the defender. Both take the move's type color.
+// The move in a pill between the sprites (its white type glyph, then its
+// name, as on the move chips in the app), with an arrow that points at the
+// defender. Both take the move's type color.
 const drawMove = (
   ctx: CanvasRenderingContext2D,
   move: string,
+  glyph: HTMLImageElement | null,
   color: string,
   centerX: number,
   centerY: number,
   maxWidth: number,
 ) => {
   ctx.font = font(600, 30)
-  const label = wrapText(ctx, move, maxWidth - 48, 1)[0] ?? ''
-  const pillWidth = ctx.measureText(label).width + 48
+  const glyphWidth = glyph ? GLYPH_SIZE + GLYPH_GAP : 0
+  const label = wrapText(ctx, move, maxWidth - 48 - glyphWidth, 1)[0] ?? ''
+  const contentWidth = glyphWidth + ctx.measureText(label).width
+  const pillWidth = contentWidth + 48
   const pillHeight = 56
 
   ctx.strokeStyle = color
@@ -222,21 +271,31 @@ const drawMove = (
     pillHeight / 2,
   )
   ctx.fill()
+  const contentX = centerX - contentWidth / 2
+  if (glyph) {
+    ctx.drawImage(
+      whiteGlyph(glyph),
+      contentX,
+      centerY - GLYPH_SIZE / 2,
+      GLYPH_SIZE,
+      GLYPH_SIZE,
+    )
+  }
   ctx.fillStyle = TEXT
-  ctx.textAlign = 'center'
   ctx.textBaseline = 'middle'
-  ctx.fillText(label, centerX, centerY + 1)
-  ctx.textAlign = 'left'
+  ctx.fillText(label, contentX + glyphWidth, centerY + 1)
   ctx.textBaseline = 'alphabetic'
 }
 
 export const renderCalcImage = async (input: CalcImageInput): Promise<Blob> => {
-  const [attackerImg, defenderImg, attackerItemImg, defenderItemImg] =
+  const [attackerImg, defenderImg, attackerItemImg, defenderItemImg, glyph] =
     await Promise.all([
       loadSprite(input.attackerSpecies),
       loadSprite(input.defenderSpecies),
       loadItem(input.attackerItem),
       loadItem(input.defenderItem),
+      loadGlyph(input.moveType),
+      loadFonts(),
     ])
 
   const canvas = document.createElement('canvas')
@@ -292,6 +351,7 @@ export const renderCalcImage = async (input: CalcImageInput): Promise<Blob> => {
   drawMove(
     ctx,
     input.move,
+    glyph,
     typeColor(input.moveType),
     WIDTH / 2,
     spriteY + SPRITE_SIZE / 2,
