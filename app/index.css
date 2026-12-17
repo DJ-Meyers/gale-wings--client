@@ -107,6 +107,13 @@
      saturated alert red (--color-error #d43030), so a panel never looks errored. */
   --color-attacker: var(--color-pale-orange);
   --color-defender: var(--color-pale-blue);
+
+  /* Button label colors for the soft-tint variants (primary = blue tint,
+     danger = red tint; see components/ui/Button.tsx). A lighter shade on the
+     dark Ink surfaces; light mode overrides with a deeper shade, so the label
+     keeps its contrast on the 15% tint in both themes. */
+  --color-button-primary-text: var(--color-pale-blue);
+  --color-button-danger-text: color-mix(in srgb, var(--color-red) 65%, white);
 }
 
 body {
@@ -198,6 +205,8 @@ body {
   --color-primary-hover: var(--color-pale-orange);
   --color-accent: var(--color-yellow);
   --color-error: #c83030;
+  --color-button-primary-text: color-mix(in srgb, var(--color-blue) 70%, black);
+  --color-button-danger-text: color-mix(in srgb, var(--color-red) 75%, black);
   /* Slate is the input-field fill (bg-slate). In dark mode it's a mid-gray; in
      light mode it reads as a bright field that pops against the grayer panels
      it usually sits on — lighter than --color-surface, not darker. */

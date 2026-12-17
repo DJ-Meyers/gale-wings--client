@@ -9,15 +9,19 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   icon?: ComponentType<SVGProps<SVGSVGElement>>
 }
 
-const variantClasses: Record<ButtonVariant, string> = {
+// Soft tints ("D2" on /design): a 15% fill of the role color with the label
+// in that color. Primary (constructive: Create, Save) is blue; danger
+// (Delete, Remove) is red. The brand orange stays an accent, not a button.
+// Exported for links styled as buttons (TeamPokemonCard's Edit).
+export const buttonVariantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-primary hover:bg-primary-hover text-white disabled:opacity-50 disabled:hover:bg-primary',
+    'bg-blue/15 hover:bg-blue/25 text-button-primary-text disabled:opacity-50 disabled:hover:bg-blue/15',
   secondary:
     'border border-border bg-transparent text-text-dim hover:text-text disabled:opacity-50 disabled:hover:text-text-dim',
   tertiary:
     'bg-transparent text-text-muted hover:text-text disabled:opacity-50 disabled:hover:text-text-muted',
   danger:
-    'bg-red-600 hover:bg-red-700 text-white disabled:opacity-50 disabled:hover:bg-red-600',
+    'bg-red/15 hover:bg-red/25 text-button-danger-text disabled:opacity-50 disabled:hover:bg-red/15',
 }
 
 const sizeClasses: Record<ButtonSize, string> = {
@@ -39,7 +43,7 @@ export const Button = ({
   ...props
 }: ButtonProps) => (
   <button
-    className={`inline-flex cursor-pointer items-center justify-center rounded ${variantClasses[variant]} ${sizeClasses[size]} ${children ? '' : size === 'sm' ? '!p-1.5' : '!p-2'} ${className}`.trim()}
+    className={`inline-flex cursor-pointer items-center justify-center rounded disabled:cursor-not-allowed ${buttonVariantClasses[variant]} ${sizeClasses[size]} ${children ? '' : size === 'sm' ? '!p-1.5' : '!p-2'} ${className}`.trim()}
     {...props}
   >
     {Icon && children ? (
