@@ -65,6 +65,23 @@ export const useCreatePokemon = () => {
   )
 }
 
+// Delete a library template (calcs cascade with the row on the server). Team
+// pokemon leave a team through team.saveLayout instead, so only the library
+// list needs a refresh. Deliberately DON'T touch getBySlug: the detail page is
+// still observing it at delete time, and a refetch would cache a "not found"
+// for the deleted slug (same reasoning as useDeleteTeam).
+export const useDeletePokemon = () => {
+  const trpc = useTRPC()
+  return useNamedMutation(
+    trpc.pokemon.delete.mutationOptions({
+      onSuccess: () => {
+        invalidatePokemonLibrary()
+      },
+    }),
+    'deletePokemon',
+  )
+}
+
 // Snapshot a team pokemon into the library as a detached template (build only).
 export const useSaveToLibrary = () => {
   const trpc = useTRPC()
