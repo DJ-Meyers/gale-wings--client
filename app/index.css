@@ -125,7 +125,10 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg);
   min-height: 100vh;
-  padding: 1rem;
+  /* Side padding only. The top and bottom padding is on the Layout root
+     (py-4): there min-h-screen includes it (border-box), so a short page
+     does not scroll. On body it added 2rem to the 100vh layout. */
+  padding-inline: 1rem;
 }
 
 /* On phones the layout container (px-5) is the only side padding, so the

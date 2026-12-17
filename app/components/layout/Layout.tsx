@@ -22,7 +22,7 @@ export const Layout = ({ children }: Properties) => {
   const isAdmin = useIsAdmin()
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col py-4">
       <header>
         <div
           className={`${CONTAINER} flex items-center justify-between gap-4 py-3`}
@@ -45,10 +45,6 @@ export const Layout = ({ children }: Properties) => {
       </header>
 
       <main className={`${CONTAINER} flex-1 py-4`}>{children}</main>
-
-      <footer className="mt-auto">
-        <div className={`${CONTAINER} py-6`} />
-      </footer>
     </div>
   )
 }
