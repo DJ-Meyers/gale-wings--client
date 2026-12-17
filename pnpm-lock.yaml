@@ -17,6 +17,9 @@ importers:
       '@dj-meyers/gale-wings--api-types':
         specifier: ^3.0.0
         version: 3.0.0
+      '@fontsource-variable/obvia-mono':
+        specifier: ^5.2.1
+        version: 5.2.1
       '@formkit/auto-animate':
         specifier: ^0.9.0
         version: 0.9.0
@@ -374,6 +377,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/obvia-mono@5.2.1':
+    resolution: {integrity: sha512-qYHF5GVkvMAnr5EQpfgO8SBzUUb3Rdg3iXT5FG6sfNEd5g39C3FJPf+WP0K7o1FmiM2nZvsAEirvtxlYdjUtRw==}
 
   '@formkit/auto-animate@0.9.0':
     resolution: {integrity: sha512-VhP4zEAacXS3dfTpJpJ88QdLqMTcabMg0jwpOSxZ/VzfQVfl3GkZSCZThhGC5uhq/TxPHPzW0dzr4H9Bb1OgKA==}
@@ -1796,6 +1802,8 @@ snapshots:
 
   '@esbuild/win32-x64@0.27.7':
     optional: true
+
+  '@fontsource-variable/obvia-mono@5.2.1': {}
 
   '@formkit/auto-animate@0.9.0': {}
 
