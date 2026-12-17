@@ -4,6 +4,7 @@ import { useMemo, useState, type FormEvent } from 'react'
 import { PlusIcon, PokemonWithItemIcon } from '~/components/icons'
 import { TextField } from '~/components/fields/TextField'
 import { Button } from '~/components/ui/Button'
+import { formatTimestamp } from '~/utils/formatTimestamp'
 import {
   useCreateTeam,
   useListPokemonByTeam,
@@ -14,18 +15,6 @@ const MAX_TEAM_NAME = 24
 // A full team is six pokemon; cards always render six slots so their height
 // stays constant and partial teams read as "3 of 6" rather than shrinking.
 const TEAM_SIZE = 6
-
-// Compact last-updated stamp for the card corner: "h:mmam/pm @ m/d/yy".
-const formatUpdatedAt = (value: string | Date) => {
-  const d = new Date(value)
-  const pad = (n: number) => String(n).padStart(2, '0')
-  const hours = d.getHours()
-  const meridiem = hours < 12 ? 'am' : 'pm'
-  const hour12 = hours % 12 || 12
-  return `${hour12}:${pad(d.getMinutes())}${meridiem} @ ${
-    d.getMonth() + 1
-  }/${d.getDate()}/${pad(d.getFullYear() % 100)}`
-}
 
 type TeamListItem = NonNullable<ReturnType<typeof useListTeams>['teams']>[number]
 
@@ -49,7 +38,7 @@ const TeamCard = ({ team }: { team: TeamListItem }) => {
             {team.name}
           </h2>
           <span className="text-text-dim shrink-0 text-xs whitespace-nowrap">
-            {formatUpdatedAt(team.updatedAt)}
+            {formatTimestamp(team.updatedAt)}
           </span>
         </div>
         {/* Roster preview: two rows of three larger icons; the grid's own gap
