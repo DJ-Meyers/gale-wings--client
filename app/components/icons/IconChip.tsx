@@ -1,5 +1,12 @@
 import { type CSSProperties, type ReactNode } from 'react'
 
+// Hover, keyboard-focus, and pressed states for a chip inside a `group`
+// button. The chip color is an inline style, so a hover color class cannot
+// change it: a filter does. Hover lightens the chip, and a press darkens it.
+// Light mode lightens less, so the white icon keeps its contrast.
+export const ACTION_CHIP_HOVER_CLASS =
+  'transition-[filter] duration-150 group-hover:brightness-130 light:group-hover:brightness-110 group-focus-visible:brightness-130 light:group-focus-visible:brightness-110 group-active:brightness-90 light:group-active:brightness-90'
+
 // Shared badge wrapper for the toggle icons: a rounded color chip sized to the
 // surrounding text. `color` sets both the fill and the `--icon-glow` variable
 // that the active-toggle glow reads (see ToggleIconButton in components/ui),
