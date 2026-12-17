@@ -1,7 +1,8 @@
+import { Link } from '@tanstack/react-router'
 import { useEffect, useRef } from 'react'
 
 import { TextAreaField } from '~/components/fields/TextAreaField'
-import { CalculatorIcon } from '~/components/icons'
+import { CalculatorIcon, InfoIcon } from '~/components/icons'
 import { useQuickCalcDemo } from '~/components/sandbox/quickCalcDemo'
 import { useParseVs } from '~/hooks/api/data'
 import { useDebouncedValue } from '~/hooks/useDebouncedValue'
@@ -9,14 +10,6 @@ import { DEFAULT_SANDBOX_INPUT } from '~/sandbox/defaults'
 import { useSandboxStore } from '~/sandbox/store'
 
 const PARSE_DEBOUNCE_MS = 300
-
-// Example shorthands that double as a grammar cheat-sheet for new users.
-const EXAMPLES = [
-  '32+ Basc LR3 vs 24/14 ZardY',
-  'Max Atk glasses KG SP vs Veil MFross sun',
-  '-1 32 Atk Maus PopBomb 10 vs 32/14 Incin',
-  '32+ Hatt PTerr EForce vs FG Venu-M',
-]
 
 export const VsParseInput = () => {
   const input = useSandboxStore((s) => s.input)
@@ -51,44 +44,42 @@ export const VsParseInput = () => {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="relative">
-        <TextAreaField
-          ref={textareaRef}
-          autoFocus
-          aria-label="Quick Calc"
-          id="vs-input"
-          rows={1}
-          // Calc shorthand ("KG", "ZardY", "Dozo") is not prose: spellcheck
-          // only underlines every alias in red, and mobile keyboards would
-          // autocorrect or capitalize the aliases.
-          spellCheck={false}
-          autoCorrect="off"
-          autoCapitalize="off"
-          value={input}
-          onChange={setInput}
-          onKeyDown={(e) => {
-            // The calc runs on a debounce, so Enter has no submit role — keep
-            // the field a single logical line instead of inserting newlines.
-            if (e.key === 'Enter') e.preventDefault()
-          }}
-          placeholder={DEFAULT_SANDBOX_INPUT}
-          className="resize-none overflow-hidden pr-10 font-mono leading-relaxed"
-          size="lg"
-        />
-        <CalculatorIcon className="text-text-muted pointer-events-none absolute top-1/2 right-3 h-5 w-5 -translate-y-1/2" />
-      </div>
-      <div className="mt-2 hidden max-h-[1.625rem] flex-wrap content-start items-center gap-1.5 overflow-hidden sm:flex">
-        <span className="text-text-faint shrink-0 text-xs">Try:</span>
-        {EXAMPLES.map((ex) => (
-          <button
-            key={ex}
-            type="button"
-            onClick={() => setInput(ex)}
-            className="bg-surface text-text-muted hover:border-primary/60 hover:text-text border-border shrink-0 cursor-pointer rounded-full border px-2.5 py-0.5 font-mono text-xs whitespace-nowrap transition-colors"
-          >
-            {ex}
-          </button>
-        ))}
+      <div className="flex items-center gap-2">
+        <div className="relative min-w-0 flex-1">
+          <TextAreaField
+            ref={textareaRef}
+            autoFocus
+            aria-label="Quick Calc"
+            id="vs-input"
+            rows={1}
+            // Calc shorthand ("KG", "ZardY", "Dozo") is not prose: spellcheck
+            // only underlines every alias in red, and mobile keyboards would
+            // autocorrect or capitalize the aliases.
+            spellCheck={false}
+            autoCorrect="off"
+            autoCapitalize="off"
+            value={input}
+            onChange={setInput}
+            onKeyDown={(e) => {
+              // The calc runs on a debounce, so Enter has no submit role — keep
+              // the field a single logical line instead of inserting newlines.
+              if (e.key === 'Enter') e.preventDefault()
+            }}
+            placeholder={DEFAULT_SANDBOX_INPUT}
+            className="resize-none overflow-hidden pl-11 font-mono leading-relaxed"
+            size="lg"
+          />
+          <CalculatorIcon className="text-text-muted pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2" />
+        </div>
+        {/* The grammar reference and the example calcs live on /about. */}
+        <Link
+          to="/about"
+          aria-label="How does it work?"
+          title="How does it work?"
+          className="text-text-muted hover:text-text shrink-0 rounded-full p-1 transition-colors"
+        >
+          <InfoIcon className="h-5 w-5" />
+        </Link>
       </div>
       {parseVsError && (
         <div className="text-xs text-red-600">

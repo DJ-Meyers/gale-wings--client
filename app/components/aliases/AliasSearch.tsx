@@ -1,12 +1,13 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 
-import { TextField } from '~/components/fields/TextField'
 import { searchAliases, type AliasCategory } from '~/data/aliases'
 
 const CATEGORY_CLASS: Record<AliasCategory, string> = {
   Move: 'bg-stat-atk/20 text-stat-atk',
   Item: 'bg-stat-spd/20 text-stat-spd',
   Species: 'bg-stat-spe/20 text-stat-spe',
+  Mega: 'bg-stat-spa/20 text-stat-spa',
+  Condition: 'bg-stat-def/20 text-stat-def',
 }
 
 // Wraps the first case-insensitive occurrence of `query` in <mark>. Falls back
@@ -28,21 +29,22 @@ const highlight = (text: string, query: string): React.ReactNode => {
   )
 }
 
-export const AliasSearch = () => {
-  const [query, setQuery] = useState('')
+// Lists every name or alias that contains the query. The page owns the query
+// field, so one field drives both this list and the live parse preview.
+export const AliasSearch = ({ query }: { query: string }) => {
   const results = useMemo(() => searchAliases(query), [query])
   const trimmed = query.trim()
 
   return (
-    <div className="flex flex-col gap-4">
-      <TextField
-        autoFocus
-        label="Search a name or alias"
-        value={query}
-        onChange={setQuery}
-      />
-
-      {trimmed && results.length === 0 && (
+    <div className="flex flex-col gap-2">
+      {results.length > 0 && (
+        <h2 className="text-text-faint text-[10px] font-semibold tracking-wide uppercase">
+          {results.length} alias {results.length === 1 ? 'match' : 'matches'}
+        </h2>
+      )}
+      {/* A full calc string ("Garchomp vs Incin") is not one alias, so stay
+          quiet for it: the parse preview covers it. */}
+      {trimmed && !/\s/.test(trimmed) && results.length === 0 && (
         <p className="text-text-muted text-sm">
           No aliases match “{trimmed}”.
         </p>
