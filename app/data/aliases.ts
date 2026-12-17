@@ -1,11 +1,14 @@
 import {
+  fieldConditionAliases,
   itemAliases,
   moveAliases,
   speciesAliases,
   toID,
 } from '@dj-meyers/gale-wings/aliases'
 
-export type AliasCategory = 'Move' | 'Item' | 'Species'
+import { ALL_MEGA_SHORTHANDS } from '~/data/megaShorthands'
+
+export type AliasCategory = 'Move' | 'Item' | 'Species' | 'Mega' | 'Condition'
 
 export interface AliasEntry {
   category: AliasCategory
@@ -19,19 +22,26 @@ const SOURCES: ReadonlyArray<
   ['Move', moveAliases],
   ['Item', itemAliases],
   ['Species', speciesAliases],
+  ['Condition', fieldConditionAliases],
 ]
 
-// Flattened canonical → aliases across all three data modules, tagged with the
-// category they came from. Built once at module load; the underlying data is
-// static.
-export const ALL_ALIASES: readonly AliasEntry[] = SOURCES.flatMap(
-  ([category, data]) =>
+// Flattened canonical → aliases across the data modules, tagged with the
+// category they came from, plus the Mega shorthands that the parser builds
+// from the species aliases. Built once at module load; the data is static.
+export const ALL_ALIASES: readonly AliasEntry[] = [
+  ...SOURCES.flatMap(([category, data]) =>
     Object.entries(data).map(([canonical, aliases]) => ({
       category,
       canonical,
       aliases,
     })),
-)
+  ),
+  ...ALL_MEGA_SHORTHANDS.map(({ mega, forms }) => ({
+    category: 'Mega' as const,
+    canonical: mega,
+    aliases: forms,
+  })),
+]
 
 // Relevance buckets (lower is better): exact id match, then prefix, then any
 // substring. Within a bucket entries stay alphabetical by canonical name.
