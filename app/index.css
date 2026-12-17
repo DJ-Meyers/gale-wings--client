@@ -10,7 +10,7 @@
      Red stays for delete and errors only. Game-data colors (types, stats, KO
      tiers, weather/terrain icons) keep their hues: they carry meaning. */
   --color-red: #ec5f44;
-  /* Primary buttons use a tint of this gray (see components/ui/Button.tsx). */
+  /* A mid gray: the changed-card border (TeamPokemonCard). */
   --color-blue: #a3a3a3;
   --color-bright-orange: #e76d3f;
   --color-pale-orange: #f09e70;
@@ -111,11 +111,9 @@
   --color-attacker: #e5e5e5;
   --color-defender: var(--color-attacker);
 
-  /* Button label colors for the soft-tint variants (primary = blue tint,
-     danger = red tint; see components/ui/Button.tsx). A lighter shade on the
-     dark Ink surfaces; light mode overrides with a deeper shade, so the label
-     keeps its contrast on the 15% tint in both themes. */
-  --color-button-primary-text: #f5f5f5;
+  /* Danger button text and outline (components/ui/Button.tsx). A lighter red
+     on the dark Ink surfaces; light mode overrides with a deeper red, for
+     contrast in both themes. */
   --color-button-danger-text: color-mix(in srgb, var(--color-red) 65%, white);
 
   /* Label on a solid primary fill (bg-primary): dark on the light-gray
@@ -221,7 +219,6 @@ body {
   --color-blue: #525252;
   --color-pale-blue: #8c8c8c;
   --color-error: #c83030;
-  --color-button-primary-text: #1f1f1f;
   --color-button-danger-text: color-mix(in srgb, var(--color-red) 75%, black);
   /* Slate is the input-field fill (bg-slate). In dark mode it's a mid-gray; in
      light mode it reads as a bright field that pops against the grayer panels
