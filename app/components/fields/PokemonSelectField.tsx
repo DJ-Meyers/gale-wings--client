@@ -1,5 +1,6 @@
 import { speciesAliases } from '@dj-meyers/gale-wings/aliases'
 
+import { SpeciesFieldIcon } from '~/components/fields/FieldIcons'
 import { Typeahead } from '~/components/fields/Typeahead'
 import { useListChampionsSpecies } from '~/hooks/api/data'
 
@@ -22,6 +23,7 @@ export const PokemonSelectField = ({
       aliases={speciesAliases}
       className={className}
       compact={compact}
+      icon={<SpeciesFieldIcon />}
       label="Pokemon"
       options={species ?? []}
       value={value}

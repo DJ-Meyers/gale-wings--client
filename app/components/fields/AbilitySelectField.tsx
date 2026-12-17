@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 
+import { AbilityFieldIcon } from '~/components/fields/FieldIcons'
 import { Typeahead } from '~/components/fields/Typeahead'
 import { useListAbilities } from '~/hooks/api/data'
 
@@ -34,6 +35,7 @@ export const AbilitySelectField = ({
       allowEmpty={allowNone}
       compact={compact}
       emptyLabel="(none)"
+      icon={<AbilityFieldIcon />}
       label="Ability"
       leadingOptions={speciesAbilities}
       options={otherAbilities}

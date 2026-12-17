@@ -134,9 +134,10 @@ export const SandboxPokemonPanel = ({ side }: { side: Side }) => {
       >
         {/* The species input aligns with the bottom of the 40px sprite, and
             its bottom margin moves to this row, so the gap to the next row
-            starts below the sprite. */}
+            starts below the sprite. No item badge: the Item field's icon
+            shows the item. */}
         <div className="mb-3 flex items-end gap-2">
-          <PokemonWithItemIcon item={item} species={species} />
+          <PokemonWithItemIcon species={species} />
           <div className="min-w-0 flex-1">
             <PokemonSelectField
               compact

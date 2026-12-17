@@ -2,6 +2,7 @@ import { moveAliases } from '@dj-meyers/gale-wings/aliases'
 
 import { useMemo } from 'react'
 
+import { moveFieldIcon } from '~/components/fields/FieldIcons'
 import { Typeahead } from '~/components/fields/Typeahead'
 import { useListMoves } from '~/hooks/api/data'
 
@@ -44,6 +45,7 @@ export const MoveSelectField = ({
       className={className}
       compact={compact}
       disabled={disabled}
+      icon={moveFieldIcon(value)}
       label={label ?? 'Move'}
       leadingOptions={guided ? learnableMoves : undefined}
       options={options ?? (guided ? otherMoves : moves) ?? []}
