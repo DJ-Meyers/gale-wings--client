@@ -42,12 +42,12 @@ export const DEFAULT_SANDBOX_PARSE = {
 export const DEMO_CALC_PARSE = {
   attacker: {
     pokemon: {
-      species: 'Dondozo',
+      species: 'Excadrill',
       move: 'Earthquake',
-      statPoints: { atk: 10 },
+      statPoints: { atk: 32 },
       nature: 'Adamant',
-      boosts: { atk: 2 },
-      ability: 'Unaware',
+      boosts: { atk: -1 },
+      ability: 'Sand Rush',
     },
     errors: [],
   },
@@ -55,10 +55,11 @@ export const DEMO_CALC_PARSE = {
     pokemon: {
       statPoints: { hp: 32 },
       fieldConditions: { terrain: 'Grassy' },
-      species: 'Kingambit',
-      move: 'Sucker Punch',
-      nature: 'Adamant',
-      ability: 'Defiant',
+      item: 'Shuca Berry',
+      species: 'Heatran',
+      move: 'Heat Wave',
+      nature: 'Modest',
+      ability: 'Flash Fire',
     },
     errors: [],
   },

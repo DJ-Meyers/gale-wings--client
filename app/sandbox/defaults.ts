@@ -9,7 +9,7 @@ import type { CalcParameters, ChampionsPokemon, FieldConditions } from '~/types'
 export const DEFAULT_SANDBOX_INPUT = '32 Atk Jolly Beak Talon DWB vs 2/0 Whims'
 
 // The calc the Quick Calc demo types over DEFAULT_SANDBOX_INPUT.
-export const DEMO_CALC = '+2 10+ Dozo EQ vs 32 HP KG gtrn'
+export const DEMO_CALC = '-1 32+ exca eq vs 32hp shuca tran gtrn'
 
 export const defaultSandboxAttacker: ChampionsPokemon = {
   species: 'Talonflame',
