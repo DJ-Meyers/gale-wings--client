@@ -234,6 +234,18 @@ describe('useSandboxStore', () => {
             d.pokemon.basePowerOverride,
           )
         }
+        if (a.pokemon.doubled !== undefined) {
+          expect(s.attackerConditions.doubled).toBe(a.pokemon.doubled)
+        }
+        if (d.pokemon.doubled !== undefined) {
+          expect(s.defenderConditions.doubled).toBe(d.pokemon.doubled)
+        }
+        if (a.pokemon.timesHit !== undefined) {
+          expect(s.attackerConditions.timesHit).toBe(a.pokemon.timesHit)
+        }
+        if (d.pokemon.timesHit !== undefined) {
+          expect(s.defenderConditions.timesHit).toBe(d.pokemon.timesHit)
+        }
         if (a.pokemon.hpPercent !== undefined) {
           expect(s.attackerConditions.hpPercent).toBe(a.pokemon.hpPercent)
         }

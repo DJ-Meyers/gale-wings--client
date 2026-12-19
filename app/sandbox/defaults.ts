@@ -94,18 +94,21 @@ export const parsedToCalcParameters = (
 })
 
 // ParsedPokemon → MoveConditions. The explicit variable-power tokens the parser
-// captures (`150BP`, `5 hits`, an allies-fainted count) seed the same per-side
-// condition state the manual toggles drive, so a typed input and a clicked
-// toggle reach the calc by one path. Each field guards on `!== undefined` so an
-// absent token stays absent (the neutral case) rather than pinning a value.
+// captures (`150BP`, `5 hits`, `2x` / `double`, an allies-fainted count, a
+// Rage Fist times-hit count) seed the same per-side condition state the manual
+// toggles drive, so a typed input and a clicked toggle reach the calc by one
+// path. Each field guards on `!== undefined` so an absent token stays absent
+// (the neutral case) rather than pinning a value.
 export const parsedToConditions = (parsed: ParsedPokemon): MoveConditions => ({
   ...(parsed.basePowerOverride !== undefined && {
     basePowerOverride: parsed.basePowerOverride,
   }),
   ...(parsed.hits !== undefined && { hits: parsed.hits }),
+  ...(parsed.doubled !== undefined && { doubled: parsed.doubled }),
   ...(parsed.alliesFainted !== undefined && {
     alliesFainted: parsed.alliesFainted,
   }),
+  ...(parsed.timesHit !== undefined && { timesHit: parsed.timesHit }),
   ...(parsed.hpPercent !== undefined && { hpPercent: parsed.hpPercent }),
   ...(parsed.currentHp !== undefined && { currentHp: parsed.currentHp }),
   ...(parsed.maxHp !== undefined && { maxHp: parsed.maxHp }),
