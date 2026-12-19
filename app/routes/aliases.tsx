@@ -1,19 +1,11 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
+import { z } from 'zod'
 
-import { AliasSearch } from '~/components/aliases/AliasSearch'
-
-const AliasesPage = () => (
-  <div className="mx-auto max-w-[900px]">
-    <header className="mb-4">
-      <h1 className="text-3xl font-bold">Aliases</h1>
-      <p className="text-text-muted text-sm">
-        Search any move, item, or species by its name or a shorthand alias.
-      </p>
-    </header>
-    <AliasSearch />
-  </div>
-)
-
+// The Alias Explorer moved to /about/aliases, next to the other parser
+// resources. Keep old /aliases links working.
 export const Route = createFileRoute('/aliases')({
-  component: AliasesPage,
+  validateSearch: z.object({ q: z.string().optional().catch(undefined) }),
+  beforeLoad: ({ search }) => {
+    throw redirect({ to: '/about/aliases', search })
+  },
 })
