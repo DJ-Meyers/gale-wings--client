@@ -42,7 +42,7 @@ export const PokemonEditorHeader = ({
           to="/pokemon"
         >
           <ChevronUpIcon className="h-3.5 w-3.5 -rotate-90" />
-          Back to Pokémon
+          Pokémon
         </Link>
         <div className="flex shrink-0 gap-2">
           <Button

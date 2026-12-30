@@ -194,7 +194,7 @@ const TeamDetailChrome = ({ slug, team }: TeamDetailChromeProps) => {
               to="/teams/$slug"
             >
               <ChevronUpIcon className="h-3.5 w-3.5 -rotate-90" />
-              Back to team
+              Team
             </Link>
           ) : (
             <Link
@@ -202,7 +202,7 @@ const TeamDetailChrome = ({ slug, team }: TeamDetailChromeProps) => {
               to="/teams"
             >
               <ChevronUpIcon className="h-3.5 w-3.5 -rotate-90" />
-              Back to Teams
+              Teams
             </Link>
           )}
           <div className="flex shrink-0 gap-2">
